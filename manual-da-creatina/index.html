@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual da Creatina</title>
+<meta name="description" content="Manual da Creatina — ferramenta de Lua Leite, nutricionista (CRN/DF 16507).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--terra:#c4845a;--terra-light:#d9a07e;--terra-muted:#edd5c2;--sage:#8a9e7f;--sage-light:#b5c7ac;--sage-muted:#dae5d5;
+--creme:#faf6f0;--branco:#fff;--ink:#2c2420;--ink-soft:#5c4f48;--ink-muted:#9c8e86;--terra-texto:#9a5f38;--sage-texto:#5e7354;--linha:#ece4d8;
+--fundo:var(--creme);--superficie:var(--branco);--texto:var(--ink);--texto-corpo:var(--ink-soft);--texto-meta:var(--ink-muted);
+--acento:var(--terra);--acento-texto:var(--terra-texto);--sobre-acento:var(--creme);
+--font-display:'Cormorant Garamond',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;--font-mono:'DM Mono',ui-monospace,monospace;
+--space-1:4px;--space-2:8px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;
+--radius-sm:6px;--radius-md:12px;--radius-full:999px;--sombra-card:0 1px 2px rgba(44,36,32,.05),0 8px 24px rgba(44,36,32,.06)}
+
+/* Marlua — componentes (CSS puro, sem dependências). Classes com prefixo mr- */
+body { margin: 0; background: var(--fundo); color: var(--texto-corpo); font-family: var(--font-body); font-size: 16px; line-height: 1.65; }
+.mr-wrap { padding: var(--space-6); }
+.mr-eyebrow { font: 600 12px/1.4 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--acento-texto); }
+.mr-num { font: 400 12px/1.5 var(--font-mono); color: var(--acento-texto); }
+
+/* Botões */
+.mr-botao { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 44px; padding: 0 var(--space-6); border-radius: var(--radius-full); font: 700 16px/1 var(--font-body); cursor: pointer; text-decoration: none; border: 1.5px solid transparent; transition: background .15s; }
+.mr-botao-principal { background: var(--acento); color: var(--sobre-acento); }
+.mr-botao-principal:hover { background: var(--terra-light); }
+.mr-botao-secundario { background: var(--fundo); border-color: var(--terra); color: var(--acento-texto); }
+.mr-botao-terciario { background: #f1ebe2; color: var(--ink); font-weight: 500; }
+.mr-botao:focus-visible { outline: 2px solid var(--terra-texto); outline-offset: 3px; }
+.mr-acoes { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+
+/* Tags */
+.mr-tag { display: inline-flex; align-items: center; height: 28px; padding: 0 var(--space-4); border-radius: var(--radius-full); font: 600 12px/1 var(--font-body); letter-spacing: .02em; }
+.mr-tag-terra { background: var(--terra-muted); color: var(--terra-texto); }
+.mr-tag-sage { background: var(--sage-muted); color: var(--sage-texto); }
+.mr-tag-neutra { background: #f1ebe2; color: var(--ink); }
+
+/* Card de conteúdo */
+.mr-card { max-width: 360px; }
+.mr-card-img { aspect-ratio: 16/9; border-radius: var(--radius-md); background: var(--terra-muted); overflow: hidden; }
+.mr-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mr-card .mr-eyebrow { display: block; margin-top: var(--space-4); letter-spacing: .02em; text-transform: none; }
+.mr-card h3 { font: 600 22px/1.3 var(--font-display); color: var(--texto); margin: var(--space-1) 0 var(--space-2); }
+.mr-card p { font: 14px/1.5 var(--font-body); color: var(--texto-corpo); margin: 0 0 var(--space-4); }
+
+/* Card de depoimento */
+.mr-depoimento { max-width: 420px; border-top: 6px solid var(--terra); padding-top: var(--space-4); }
+.mr-depoimento blockquote { margin: 0; font: italic 400 24px/1.35 var(--font-display); color: var(--texto); }
+.mr-depoimento cite { display: block; margin-top: var(--space-4); font: 600 14px/1.4 var(--font-body); font-style: normal; color: var(--texto); }
+.mr-depoimento cite span { font-weight: 400; color: var(--texto-meta); }
+
+/* Avisos */
+.mr-aviso { border-radius: var(--radius-md); padding: var(--space-4) var(--space-6); font: 15px/1.55 var(--font-body); color: var(--ink); margin: var(--space-4) 0; break-inside: avoid; display: flex; gap: var(--space-2); align-items: flex-start; }
+.mr-aviso strong { font-weight: 700; }
+.mr-aviso svg { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+.mr-aviso-dica { background: var(--terra-muted); }
+.mr-aviso-dica svg { color: var(--terra-texto); }
+.mr-aviso-ok { background: var(--sage-muted); }
+.mr-aviso-ok svg { color: var(--sage-texto); }
+
+/* Ícones (Lucide) */
+.mr-icone { width: 24px; height: 24px; color: var(--terra); stroke-width: 1.5; fill: none; }
+.mr-icone-sage { color: var(--sage); }
+.mr-icones { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+.mr-icones figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); width: 72px; }
+.mr-icones figure > div { width: 56px; height: 56px; border: 1px solid var(--linha); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; background: var(--superficie); }
+.mr-icones figcaption { font: 12px/1.4 var(--font-body); color: var(--texto-meta); }
+
+/* Cabeçalho do material */
+.mr-cabecalho { text-align: center; max-width: 680px; margin: 0 auto; }
+.mr-cabecalho img { width: 220px; height: auto; display: block; margin: 0 auto; }
+.mr-logo-clara { display: none !important; }
+[data-theme="dark"] .mr-logo { display: none !important; }
+[data-theme="dark"] .mr-logo-clara { display: block !important; }
+.mr-cabecalho .mr-crn { font: 13px/1.4 var(--font-body); color: var(--texto-meta); margin: var(--space-2) 0 0; }
+.mr-cabecalho .mr-eyebrow { display: block; margin-top: var(--space-8); }
+.mr-cabecalho h1 { font: 500 48px/1.1 var(--font-display); color: var(--texto); margin: var(--space-2) 0 var(--space-4); }
+.mr-cabecalho h1 em { font-style: normal; color: var(--terra); }
+.mr-cabecalho .mr-fio { height: 1px; background: var(--linha); border: 0; margin: 0; }
+
+/* Título de seção */
+.mr-secao { display: flex; align-items: baseline; gap: var(--space-4); border-top: 1px solid var(--linha); padding-top: var(--space-6); margin: var(--space-12) 0 var(--space-4); }
+.mr-secao h2 { font: 500 28px/1.2 var(--font-display); color: var(--texto); margin: 0; }
+
+/* Campo de resposta */
+.mr-campo { margin: 0 0 var(--space-6); break-inside: avoid; }
+.mr-campo .mr-eyebrow { display: block; margin-bottom: var(--space-1); }
+.mr-campo .mr-pergunta { display: block; font: 500 22px/1.3 var(--font-display); color: var(--texto); }
+.mr-campo .mr-ajuda { display: block; font: 14px/1.5 var(--font-body); color: var(--texto-corpo); margin-top: 2px; }
+.mr-campo textarea, .mr-campo input[type=text], .mr-campo input[type=date] {
+  display: block; width: 100%; box-sizing: border-box; margin-top: var(--space-2);
+  font: 16px/32px var(--font-body); color: var(--texto); background-color: var(--superficie);
+  border: 1px solid var(--linha); border-radius: var(--radius-sm); padding: 0 var(--space-4); resize: vertical;
+  background-image: linear-gradient(transparent 31px, var(--linha) 31px); background-size: 100% 32px; background-attachment: local;
+}
+.mr-campo textarea { min-height: 128px; }
+.mr-campo input[type=text], .mr-campo input[type=date] { height: 44px; background-image: none; }
+.mr-campo textarea:focus, .mr-campo input:focus { outline: 2px solid var(--terra); outline-offset: 2px; }
+.mr-identificacao { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-4); }
+
+/* Escala 0–10 */
+.mr-escala { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.mr-escala label { position: relative; }
+.mr-escala input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.mr-escala span { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: var(--radius-full); border: 1px solid var(--linha); background: var(--superficie); font: 500 14px/1 var(--font-body); color: var(--texto-corpo); }
+.mr-escala input:checked + span { background: var(--terra); border-color: var(--terra); color: var(--sobre-acento); font-weight: 700; }
+.mr-escala input:focus-visible + span { outline: 2px solid var(--terra-texto); outline-offset: 2px; }
+.mr-escala-ext { display: flex; justify-content: space-between; max-width: 498px; font: 13px/1.4 var(--font-body); color: var(--texto-meta); margin-top: var(--space-1); }
+
+/* Lista de marcar e marcadores */
+.mr-lista { list-style: none; padding: 0; margin: var(--space-2) 0 var(--space-6); }
+.mr-lista li { margin: 0 0 var(--space-2); }
+.mr-lista label { display: flex; gap: var(--space-2); align-items: flex-start; cursor: pointer; font: 16px/1.6 var(--font-body); color: var(--texto-corpo); }
+.mr-lista input { appearance: none; flex: none; width: 20px; height: 20px; margin: 3px 0 0; border: 1.5px solid var(--sage); border-radius: var(--radius-sm); background: var(--superficie); cursor: pointer; }
+.mr-lista input:checked { background: var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%23faf6f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+.mr-lista input:focus-visible { outline: 2px solid var(--terra-texto); outline-offset: 2px; }
+.mr-marcador { list-style: none; padding: 0; }
+.mr-marcador li { position: relative; padding-left: 20px; margin-bottom: var(--space-2); }
+.mr-marcador li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--terra); }
+.mr-marcador-sage li::before { background: var(--sage) !important; }
+
+/* Tabela */
+.mr-tabela-wrap { overflow-x: auto; }
+.mr-tabela { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--radius-md); overflow: hidden; font: 14px/1.5 var(--font-body); }
+.mr-tabela th { background: var(--terra-muted); color: var(--ink); font: 600 12px/1.4 var(--font-body); letter-spacing: .1em; text-transform: uppercase; text-align: left; padding: var(--space-2) var(--space-4); }
+.mr-tabela td { border-top: 1px solid var(--linha); padding: 0; vertical-align: top; }
+.mr-tabela td + td, .mr-tabela th + th { border-left: 1px solid var(--linha); }
+.mr-tabela td input, .mr-tabela td [contenteditable] { display: block; width: 100%; box-sizing: border-box; min-height: 42px; padding: var(--space-2) var(--space-4); border: 0; background: transparent; font: inherit; color: var(--texto); }
+.mr-tabela td input:focus, .mr-tabela td [contenteditable]:focus { outline: 2px solid var(--terra); outline-offset: -2px; }
+
+/* Rodapé */
+.mr-rodape { max-width: 680px; margin: var(--space-12) auto 0; text-align: center; border-top: 1px solid var(--linha); padding-top: var(--space-6); }
+.mr-rodape .mr-assina { font: italic 400 24px/1.3 var(--font-display); color: var(--texto); margin: 0; }
+.mr-rodape .mr-dados { font: 13px/1.5 var(--font-body); color: var(--texto-meta); margin: var(--space-1) 0 0; }
+
+/* Folha (página viva) */
+.mr-folha { max-width: 720px; margin: var(--space-12) auto; background: var(--superficie); padding: var(--space-12) var(--space-16); border-radius: var(--radius-md); box-shadow: var(--sombra-card); }
+@media (max-width: 640px) { .mr-folha { padding: var(--space-8) var(--space-6); margin: 0; border-radius: 0; } .mr-cabecalho h1 { font-size: 36px; } .mr-identificacao { grid-template-columns: 1fr; } }
+
+@media print {
+  body { background: #fff; }
+  .mr-folha { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+  .mr-acoes, .mr-nao-imprimir { display: none !important; }
+  .mr-campo textarea { resize: none; }
+  @page { size: A4; margin: 18mm; }
+}
+
+
+.mr-intro{font-size:16px;line-height:1.7;color:var(--texto-corpo);margin:var(--space-6) 0 0}
+.mr-intro p{margin:0 0 var(--space-4)}
+.mr-topo{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap;max-width:720px;margin:var(--space-6) auto 0;padding:0 var(--space-6)}
+.mr-topo .mr-salvo{font:13px/1.4 var(--font-body);color:var(--texto-meta)}
+.mr-bloco{background:var(--fundo);border:1px solid var(--linha);border-radius:var(--radius-md);padding:var(--space-6);margin:0 0 var(--space-6);break-inside:avoid}
+.mr-bloco>h3{font:500 22px/1.25 var(--font-display);color:var(--texto);margin:0 0 var(--space-1)}
+.mr-bloco>.mr-ajuda{display:block;font:14px/1.5 var(--font-body);color:var(--texto-corpo);margin:0 0 var(--space-4)}
+.mr-bloco .mr-campo:last-child{margin-bottom:0}
+.mr-g2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+.mr-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
+.mr-campo label.mr-sub{display:block;font:600 13px/1.4 var(--font-body);color:var(--texto);margin-bottom:2px}
+.mr-campo .mr-pergunta.mr-p-sm{font-size:19px}
+.mr-lista-n{list-style:none;counter-reset:n;padding:0;margin:var(--space-2) 0 0}
+.mr-lista-n li{counter-increment:n;display:flex;gap:var(--space-2);align-items:center;margin-bottom:var(--space-2)}
+.mr-lista-n li:before{content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--terra-muted);color:var(--terra-texto);font:600 13px/26px var(--font-body);text-align:center}
+.mr-lista-n input{flex:1;margin:0!important}
+.mr-mais{margin-top:var(--space-2)}
+.mr-registro{position:relative}
+.mr-registro .mr-num-reg{font:400 12px/1.5 var(--font-mono);color:var(--acento-texto);margin-bottom:var(--space-2);display:block}
+textarea.mr-auto{overflow:hidden}
+select.mr-sel{display:block;width:100%;box-sizing:border-box;height:44px;margin-top:var(--space-2);font:16px var(--font-body);color:var(--texto);background:var(--superficie);border:1px solid var(--linha);border-radius:var(--radius-sm);padding:0 var(--space-4)}
+.mr-tabela select{border:0;background:transparent;font:inherit;color:var(--texto);width:100%;min-height:42px;padding:0 var(--space-2)}
+.mr-tabela td textarea{display:block;width:100%;box-sizing:border-box;min-height:64px;border:0;padding:var(--space-2) var(--space-4);font:inherit;color:var(--texto);background:transparent;resize:vertical}
+.mr-tabela td textarea:focus{outline:2px solid var(--terra);outline-offset:-2px}
+.mr-tabela th small{display:block;font:400 11px/1.4 var(--font-body);letter-spacing:0;text-transform:none;color:var(--ink-soft);margin-top:2px}
+.mr-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)}
+.mr-chips label{position:relative;cursor:pointer}
+.mr-chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.mr-chips span{display:inline-flex;align-items:center;min-height:34px;padding:0 var(--space-4);border-radius:var(--radius-full);border:1px solid var(--linha);background:var(--superficie);font:500 14px/1 var(--font-body);color:var(--texto-corpo)}
+.mr-chips input:checked+span{background:var(--sage-muted);border-color:var(--sage);color:var(--sage-texto);font-weight:700}
+.mr-chips input:focus-visible+span{outline:2px solid var(--terra-texto);outline-offset:2px}
+.mr-vazio{font:14px/1.5 var(--font-body);color:var(--texto-meta);font-style:italic}
+.mr-opcoes{list-style:none;padding:0;margin:var(--space-2) 0 0}
+.mr-opcoes li{margin-bottom:var(--space-2)}
+.mr-opcoes label{display:flex;gap:var(--space-4);align-items:flex-start;padding:var(--space-4);border:1px solid var(--linha);border-radius:var(--radius-md);background:var(--superficie);cursor:pointer;font:16px/1.5 var(--font-body);color:var(--texto-corpo)}
+.mr-opcoes input{accent-color:var(--terra);width:18px;height:18px;margin:3px 0 0;flex:none}
+.mr-opcoes label:has(input:checked){border-color:var(--terra);background:#fdf9f4}
+.mr-lead{font:italic 400 22px/1.4 var(--font-display);color:var(--texto);margin:0 0 var(--space-4)}
+details.mr-acc{border:1px solid var(--linha);border-radius:var(--radius-md);background:var(--superficie);margin-bottom:var(--space-2)}
+details.mr-acc summary{cursor:pointer;padding:var(--space-4) var(--space-6);font:500 19px/1.3 var(--font-display);color:var(--texto);list-style:none;display:flex;justify-content:space-between;gap:var(--space-4)}
+details.mr-acc summary::-webkit-details-marker{display:none}
+details.mr-acc summary:after{content:"+";font:400 22px/1 var(--font-body);color:var(--terra)}
+details.mr-acc[open] summary:after{content:"–"}
+details.mr-acc>div{padding:0 var(--space-6) var(--space-4);font-size:15px}
+.mr-folha p{margin:0 0 var(--space-4)}
+@media (max-width:640px){.mr-g2,.mr-g3{grid-template-columns:1fr}.mr-bloco{padding:var(--space-4)}}
+@media print{.mr-secao{break-after:avoid}.mr-topo,.mr-mais,.mr-noprint{display:none!important}.mr-bloco{background:#fff}details.mr-acc>div{display:block}textarea{min-height:0!important}}
+
+
+.cr-mitos{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}
+.cr-mito{background:var(--sage-muted);border-radius:var(--radius-md);padding:var(--space-4);display:flex;gap:var(--space-2);align-items:flex-start;font:15px/1.5 var(--font-body);color:var(--ink)}
+.cr-mito svg{flex:none;width:20px;height:20px;color:var(--sage-texto);margin-top:2px}
+.cr-marcas{list-style:none;padding:0;margin:0;counter-reset:m;border:1px solid var(--linha);border-radius:var(--radius-md);overflow:hidden;background:var(--superficie)}
+.cr-marcas li{counter-increment:m;display:flex;justify-content:space-between;align-items:center;padding:var(--space-2) var(--space-4);border-bottom:1px solid var(--linha);font:15px var(--font-body);color:var(--texto)}
+.cr-marcas li:last-child{border-bottom:0}
+.cr-marcas li:before{content:counter(m);width:26px;height:26px;border-radius:50%;background:var(--terra-muted);color:var(--terra-texto);font:600 13px/26px var(--font-body);text-align:center;margin-right:var(--space-4)}
+.cr-marcas li span:first-child{flex:1}
+.cr-marcas code{font:13px var(--font-mono);color:var(--texto-corpo)}
+@media(max-width:640px){.cr-mitos{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-slug="manual-da-creatina">
+<div class="mr-topo mr-acoes"><button class="mr-botao mr-botao-principal" id="imprimir" type="button">Imprimir ou salvar PDF</button><span class="mr-salvo">Material de leitura · Lua Leite Nutricionista</span></div>
+<main class="mr-folha">
+<header class="mr-cabecalho">
+<img src="data:image/png;base64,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" alt="Lua Leite Nutricionista" width="220" height="72">
+<p class="mr-crn">Nutricionista · CRN/DF 16507 · @lualeitenutri</p>
+<span class="mr-eyebrow">Guia para pacientes · Suplementação</span>
+<h1>Manual da <em>creatina</em></h1>
+<hr class="mr-fio">
+</header>
+<div class="mr-intro"><p>A creatina é, talvez, o suplemento mais estudado e com mais benefícios que já existiu. Mesmo assim, ainda existem muitos mitos, medos e desconfiança em volta dela. Aqui vai o que você precisa saber.</p></div>
+
+<div class="mr-secao"><span class="mr-num">01</span><h2>É um suplemento seguro</h2></div>
+<p>Existem estudos com uso contínuo por 19 anos, inclusive em pessoas com apenas um rim, e com doses de saturação, mostrando segurança. O aumento da creatinina nos exames acontece por causa da metabolização da creatina, ou seja, <strong>não indica dano renal</strong>.</p>
+<div class="mr-secao"><span class="mr-num">02</span><h2>Mitos e verdades</h2></div>
+<div class="cr-mitos"><div class="cr-mito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Não engorda</span></div><div class="cr-mito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Não causa celulite</span></div><div class="cr-mito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Não favorece a queda de cabelo</span></div><div class="cr-mito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Hidrata as células musculares: a água fica dentro do músculo, não fora</span></div><div class="cr-mito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Pode ser tomada com cafeína</span></div><div class="cr-mito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Não precisa de pausa</span></div></div>
+<div class="mr-secao"><span class="mr-num">03</span><h2>Função no metabolismo</h2></div>
+<p>Sua principal função é a <strong>ressíntese de ATP</strong>, a molécula de energia das células. É daí que vem o aumento de força no exercício físico.</p>
+<p>Ela também estimula IGF-1, AMPK e mTOR, que participam da síntese de proteína muscular, da manutenção da massa muscular, da captação de glicose e da sensibilidade à insulina.</p>
+<div class="mr-secao"><span class="mr-num">04</span><h2>Benefícios para idosos</h2></div>
+<p>É um suplemento excelente para envelhecer bem. Ajuda a evitar a <strong>sarcopenia</strong> (perda de massa muscular) e dá força para as atividades do dia a dia, como levantar da cadeira, arrastar móveis, abrir potes e evitar dores.</p>
+<div class="mr-secao"><span class="mr-num">05</span><h2>Como usar</h2></div>
+<p>Doses de <strong>3 a 7 g por dia</strong> são suficientes. A quantidade varia de acordo com o peso e a massa muscular de cada pessoa. A saturação (doses mais altas por alguns dias) só é usada em períodos específicos, como competições de atletas.</p>
+<div class="mr-aviso mr-aviso-dica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg><div><strong>Dica da Lua:</strong> a dose certa para você é a que combinamos na consulta. Se ficar em dúvida, me pergunte antes de mudar.</div></div>
+<div class="mr-secao"><span class="mr-num">06</span><h2>Qual marca escolher</h2></div>
+<p>Escolha sempre a <strong>creatina monohidratada</strong>, de preferência com o selo <strong>Creapure</strong> (que garante a qualidade do produto) ou de marcas confiáveis. Se estiver barata demais, desconfie.</p>
+<h3 style="font:500 22px/1.3 var(--font-display);color:var(--texto);margin:var(--space-6) 0 var(--space-2)">Marcas aprovadas nas últimas análises de pureza</h3>
+<ol class="cr-marcas"><li><span>Adaptogen Creatina 100%</span><code>-2,1%</code></li><li><span>Growth</span><code>-3,7%</code></li><li><span>Integral Médica</span><code>-3,1%</code></li><li><span>Max Titanium</span><code>-4,5%</code></li><li><span>Under Labz</span><code>-5,4%</code></li><li><span>Dark Ness</span><code>-8,5%</code></li><li><span>Black Skull</span><code>-10%</code></li><li><span>Nitra Fuze</span><code>-10,9%</code></li><li><span>Universal</span><code>-11,7%</code></li><li><span>Vitafor</span><code>-13,8%</code></li></ol>
+<p style="font-size:13px;color:var(--texto-meta);margin-top:var(--space-2)">Valores conforme a análise de referência usada no material original.</p>
+<footer class="mr-rodape">
+<p class="mr-assina">Com carinho, Lua</p>
+<p class="mr-dados">Nutricionista · CRN/DF 16507 · @lualeitenutri · Águas Claras, Brasília/DF e online</p>
+</footer>
+</main>
+<script>
+(function(){
+var KEY='lualeite:'+document.body.dataset.slug, st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));var s=document.getElementById('salvo');if(s){s.textContent='Salvo neste navegador às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}}catch(e){}}
+function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
+function bind(el){var k=el.dataset.k;if(!k)return;
+ if(el.type==='radio'){if(st[k]===el.value)el.checked=true}
+ else if(el.type==='checkbox'){if(st[k])el.checked=true}
+ else if(st[k]!=null){el.value=st[k]}
+ if(el.tagName==='TEXTAREA'){el.classList.add('mr-auto');setTimeout(function(){grow(el)},0)}
+ var ev=(el.type==='radio'||el.type==='checkbox'||el.tagName==='SELECT')?'change':'input';
+ el.addEventListener(ev,function(){
+  if(el.type==='radio')st[k]=el.value;else if(el.type==='checkbox')st[k]=el.checked;else st[k]=el.value;
+  if(el.tagName==='TEXTAREA')grow(el);save();document.dispatchEvent(new CustomEvent('mr:mudou'));});}
+function addRow(box,silent){var tpl=box.querySelector('template'),n=+(box.dataset.n||0);
+ var h=tpl.innerHTML.replace(/__i__/g,n).replace(/__n__/g,n+1);var wrap=document.createElement(tpl.dataset.tag||'div');
+ if(tpl.dataset.tag==='tr'){var t=document.createElement('tbody');t.innerHTML='<tr>'+h+'</tr>';wrap=t.firstChild}else{wrap.innerHTML=h;wrap=wrap.firstElementChild}
+ box.querySelector('[data-alvo]').appendChild(wrap);box.dataset.n=n+1;
+ wrap.querySelectorAll('[data-k]').forEach(bind);
+ if(!silent){st['__n_'+box.dataset.rep]=n+1;save()}}
+document.querySelectorAll('[data-rep]').forEach(function(box){
+ var want=Math.max(+box.dataset.min||1,+st['__n_'+box.dataset.rep]||0);
+ for(var i=0;i<want;i++)addRow(box,true);
+ var b=box.querySelector('.mr-mais');if(b)b.addEventListener('click',function(){addRow(box)});});
+document.querySelectorAll('[data-k]').forEach(function(el){if(!el.closest('template')&&!el.dataset.bound){el.dataset.bound=1}});
+document.querySelectorAll('[data-k]').forEach(function(el){if(!el.closest('[data-rep]'))bind(el)});
+window.mrState=st;window.mrSave=save;window.mrBind=bind;
+var framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+if(!framed){var tp=document.querySelector('.mr-topo');if(tp){var a=document.createElement('a');a.href='../';a.className='mr-botao mr-botao-secundario';a.textContent='← Todas as ferramentas';tp.insertBefore(a,tp.firstChild)}}
+var p=document.getElementById('imprimir');if(p){if(framed){var n=document.createElement('span');n.className='mr-salvo';n.textContent='Imprimir e salvar em PDF ficam disponíveis na versão do site.';p.replaceWith(n)}else p.addEventListener('click',function(){document.querySelectorAll('textarea').forEach(grow);window.print()})}
+var l=document.getElementById('limpar');if(l){var arm=0,tm;l.addEventListener('click',function(){if(!arm){arm=1;l.textContent='Toque de novo para apagar tudo';l.style.background='var(--terra-muted)';tm=setTimeout(function(){arm=0;l.textContent='Limpar respostas';l.style.background=''},4000);return}clearTimeout(tm);try{localStorage.removeItem(KEY)}catch(e){}location.reload()})}
+window.addEventListener('beforeprint',function(){document.querySelectorAll('textarea').forEach(grow)});
+document.dispatchEvent(new CustomEvent('mr:pronto'));
+})();
+</script>
+
+</body>
+</html>
