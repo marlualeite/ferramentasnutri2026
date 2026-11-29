@@ -219,9 +219,10 @@ details.mr-acc>div{padding:0 var(--space-6) var(--space-4);font-size:15px}
 .fd-passos li:before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--sage-muted);color:var(--sage-texto);font:600 15px/32px var(--font-body);text-align:center}
 @media(max-width:640px){.fd-cols{grid-template-columns:1fr}}
 @media print{.fd-busca{display:none}.fd-cat.off{display:block}}
+
 </style>
 </head>
-<body data-slug="manual-dos-fodmaps">
+<body data-slug="manual-dos-fodmaps" data-land="0">
 <div class="mr-topo mr-acoes"><button class="mr-botao mr-botao-principal" id="imprimir" type="button">Imprimir ou salvar PDF</button><span class="mr-salvo">Material de leitura · Lua Leite Nutricionista</span></div>
 <main class="mr-folha">
 <header class="mr-cabecalho">
@@ -263,6 +264,7 @@ details.mr-acc>div{padding:0 var(--space-6) var(--space-4);font-size:15px}
 <details class="mr-acc"><summary>Alimentos sem glúten têm baixo teor de FODMAPs?</summary><div>Trigo, cevada e centeio são as principais fontes de glúten e também de FODMAPs, por isso devem ser evitados nessa fase. Isso não quer dizer que todo produto sem glúten seja automaticamente pobre em FODMAPs: confira os ingredientes.</div></details>
 <details class="mr-acc"><summary>Posso combinar a dieta de FODMAPs com outros tipos de dieta?</summary><div>Pode, sim. Mas a alimentação precisa continuar equilibrada, com alimentos escolhidos com cuidado para que o seu corpo receba todos os nutrientes de que precisa.</div></details>
 <p style="font-size:13px;color:var(--texto-meta);margin-top:var(--space-6)">Fonte: Federação Brasileira de Gastroenterologia. Este material é uma orientação geral e não substitui o seu plano alimentar individual.</p>
+
 <footer class="mr-rodape">
 <p class="mr-assina">Com carinho, Lua</p>
 <p class="mr-dados">Nutricionista · CRN/DF 16507 · @lualeitenutri · Águas Claras, Brasília/DF e online</p>
@@ -309,5 +311,6 @@ function norm(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().
 q.addEventListener('input',function(){var t=norm(q.value),hits=[];
  document.querySelectorAll('.fd-cat').forEach(function(c){var any=false;c.querySelectorAll('.fd-it').forEach(function(it){var h=t&&norm(it.textContent).indexOf(t)>-1;it.classList.toggle('hit',!!h);if(h){any=true;hits.push(it.closest('.fd-col').querySelector('h4').textContent.toLowerCase()+' ('+c.querySelector('h3').textContent+')')}});c.classList.toggle('off',!!t&&!any)});
  res.textContent=!t?'':hits.length?('Aparece em: '+hits.filter(function(v,i,a){return a.indexOf(v)===i}).join(' · ')):'Não encontrei esse alimento na lista. Pergunte para a Lua.'});})();</script>
+
 </body>
 </html>

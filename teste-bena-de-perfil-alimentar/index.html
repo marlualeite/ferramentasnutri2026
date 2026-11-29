@@ -207,9 +207,24 @@ details.mr-acc>div{padding:0 var(--space-6) var(--space-4);font-size:15px}
 .bn-res .big em{font-style:normal;color:var(--terra)}
 @media(max-width:640px){.bn-cards{grid-template-columns:1fr 1fr}}
 @media print{.bn-perfil[hidden]{display:none}}
+
+.mr-envio{margin:var(--space-12) 0 0;padding:var(--space-6);border-radius:var(--radius-md);background:var(--sage-muted);break-inside:avoid}
+.mr-envio h2{font:500 26px/1.2 var(--font-display);color:var(--ink);margin:0 0 var(--space-2)}
+.mr-envio p{font:15px/1.55 var(--font-body);color:var(--ink);margin:0 0 var(--space-4)}
+.mr-envio label.mr-aceite{display:flex;gap:var(--space-2);align-items:flex-start;font:14px/1.5 var(--font-body);color:var(--ink);margin-bottom:var(--space-4);cursor:pointer}
+.mr-envio label.mr-aceite input{accent-color:var(--sage-texto);width:18px;height:18px;margin:2px 0 0;flex:none}
+.mr-envio .mr-botao[disabled]{opacity:.55;cursor:not-allowed}
+.mr-envio .mr-status{display:block;font:14px/1.5 var(--font-body);color:var(--sage-texto);margin-top:var(--space-2);min-height:21px}
+.mr-envio .mr-status.erro{color:var(--terra-texto)}
+.mr-pdf-box{position:fixed;left:-10000px;top:0;width:720px;background:#fff}
+.mr-pdf-box .mr-folha{margin:0;box-shadow:none;border-radius:0;padding:24px 40px;max-width:none}
+.mr-pdf-val{display:block;white-space:pre-wrap;word-break:break-word;min-height:24px;margin-top:6px;padding:6px 12px;border:1px solid var(--linha);border-radius:6px;background:#fff;font:15px/1.6 var(--font-body);color:var(--ink)}
+.mr-tabela .mr-pdf-val{border:0;margin:0;padding:6px 10px;font-size:12px}
+@media print{.mr-envio{display:none!important}}
+
 </style>
 </head>
-<body data-slug="teste-bena-de-perfil-alimentar">
+<body data-slug="teste-bena-de-perfil-alimentar" data-land="0">
 <div class="mr-topo mr-acoes"><button class="mr-botao mr-botao-principal" id="imprimir" type="button">Imprimir ou salvar PDF</button><button class="mr-botao mr-botao-terciario" id="limpar" type="button">Limpar respostas</button><span class="mr-salvo" id="salvo">Suas respostas ficam salvas só neste navegador.</span></div>
 <main class="mr-folha">
 <header class="mr-cabecalho">
@@ -229,6 +244,13 @@ details.mr-acc>div{padding:0 var(--space-6) var(--space-4);font-size:15px}
 <div class="bn-res" id="bn-res"><span class="mr-eyebrow">Seu perfil</span><div class="big" id="bn-nome">Responda às 3 perguntas</div><p id="bn-txt" style="margin:0;color:var(--texto-corpo)">O resultado aparece aqui.</p></div>
 <div class="mr-campo mr-noprint"><span class="mr-sub" style="display:block;font:600 13px/1.4 var(--font-body);color:var(--texto)">Quer trabalhar outro perfil? Escolha aqui:</span><div class="mr-chips" role="radiogroup"><label><input type="radio" name="ver" value="B" data-k="ver"><span>Boicote</span></label><label><input type="radio" name="ver" value="E" data-k="ver"><span>Esforço</span></label><label><input type="radio" name="ver" value="N" data-k="ver"><span>Negação</span></label><label><input type="radio" name="ver" value="A" data-k="ver"><span>Ativo</span></label></div></div>
 <div class="mr-secao"><span class="mr-num">04</span><h2>Como trabalhar o seu perfil</h2></div><p class="mr-vazio" id="bn-vazio">Responda ao questionário para ver as perguntas do seu perfil.</p><div class="bn-perfil" data-p="B" hidden><div class="mr-bloco" style="background:var(--terra-muted);border-color:var(--terra-muted)"><span class="mr-eyebrow">Perfil B</span><h3 style="font-size:32px">Boicote</h3><ul class="mr-marcador" style="margin:var(--space-2) 0 0"><li>Quer comer bem, mas se boicota</li><li>Começa a comer bem e para</li><li>Vive altos e baixos</li></ul></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-B-0">O que acontece antes do momento de baixa ou dos episódios de compulsão? Quais são os gatilhos?</label><textarea id="f-B-0" rows="3" data-k="B-0"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-B-1">Quais emoções e pensamentos você tem antes de se boicotar?</label><textarea id="f-B-1" rows="3" data-k="B-1"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-B-2">Quais emoções e pensamentos você gostaria de ter?</label><textarea id="f-B-2" rows="3" data-k="B-2"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-B-3">Como você pode se lembrar dessas emoções e pensamentos, ou despertá-los?</label><textarea id="f-B-3" rows="3" data-k="B-3"></textarea></div><div class="mr-aviso mr-aviso-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div><strong>Próximo passo:</strong> O próximo nível do Boicote é o Esforço.</div></div></div><div class="bn-perfil" data-p="E" hidden><div class="mr-bloco" style="background:var(--terra-muted);border-color:var(--terra-muted)"><span class="mr-eyebrow">Perfil E</span><h3 style="font-size:32px">Esforço</h3><ul class="mr-marcador" style="margin:var(--space-2) 0 0"><li>Quer comer bem e precisa se esforçar muito para isso</li><li>Mantém a alimentação saudável à custa de muito esforço</li></ul></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-E-0">Por que é tão difícil para você manter bons hábitos?</label><textarea id="f-E-0" rows="3" data-k="E-0"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-E-1">Como seria se fosse fácil?</label><textarea id="f-E-1" rows="3" data-k="E-1"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-E-2">Quem você conhece que mantém bons hábitos com facilidade? (Ou, se conhecesse alguém assim, o que essa pessoa faria?)</label><textarea id="f-E-2" rows="3" data-k="E-2"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-E-3">Você consegue se imaginar se alimentando bem sem esforço? O que precisaria pensar para chegar nesse nível?</label><textarea id="f-E-3" rows="3" data-k="E-3"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-E-4">Cite 3 atitudes para que a alimentação saudável fique fácil para você.</label><textarea id="f-E-4" rows="3" data-k="E-4"></textarea></div><div class="mr-aviso mr-aviso-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div><strong>Próximo passo:</strong> O próximo nível do Esforço é o Ativo.</div></div></div><div class="bn-perfil" data-p="N" hidden><div class="mr-bloco" style="background:var(--terra-muted);border-color:var(--terra-muted)"><span class="mr-eyebrow">Perfil N</span><h3 style="font-size:32px">Negação</h3><ul class="mr-marcador" style="margin:var(--space-2) 0 0"><li>Quer comer bem, mas nega</li><li>Não consegue começar a alimentação saudável</li></ul></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-N-0">Que ganhos você teria na sua vida se comesse bem?</label><textarea id="f-N-0" rows="3" data-k="N-0"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-N-1">O que te impede hoje de ter uma alimentação saudável?</label><textarea id="f-N-1" rows="3" data-k="N-1"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-N-2">Qual seria uma primeira atitude para você começar?</label><textarea id="f-N-2" rows="3" data-k="N-2"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-N-3">Se você começar essa atitude e não conseguir continuar, o que pode pensar para seguir em frente?</label><textarea id="f-N-3" rows="3" data-k="N-3"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-N-4">Do que você pode se lembrar de positivo quando for comer bem?</label><textarea id="f-N-4" rows="3" data-k="N-4"></textarea></div><div class="mr-aviso mr-aviso-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div><strong>Próximo passo:</strong> O próximo nível da Negação é o Boicote.</div></div></div><div class="bn-perfil" data-p="A" hidden><div class="mr-bloco" style="background:var(--terra-muted);border-color:var(--terra-muted)"><span class="mr-eyebrow">Perfil A</span><h3 style="font-size:32px">Ativo</h3><ul class="mr-marcador" style="margin:var(--space-2) 0 0"><li>Mantém hábitos saudáveis sem esforço</li><li>Ama ser saudável</li><li>Já tem disciplina</li></ul></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-A-0">Sua alimentação tem te trazido alguma dificuldade?</label><textarea id="f-A-0" rows="3" data-k="A-0"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-A-1">Quais seriam as 3 melhores soluções para essas dificuldades?</label><textarea id="f-A-1" rows="3" data-k="A-1"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-A-2">Quais são os melhores resultados que você quer conseguir daqui para frente com a sua alimentação?</label><textarea id="f-A-2" rows="3" data-k="A-2"></textarea></div><div class="mr-campo"><label class="mr-pergunta mr-p-sm" for="f-A-3">Quais seriam 3 atitudes práticas para chegar lá?</label><textarea id="f-A-3" rows="3" data-k="A-3"></textarea></div><div class="mr-aviso mr-aviso-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div><strong>Próximo passo:</strong> O próximo nível do Ativo é a liberdade alimentar.</div></div></div>
+<section class="mr-envio mr-noprint" id="mr-envio" hidden>
+<h2>Enviar para a Lua</h2>
+<p>Quando terminar, envie suas respostas em PDF direto para o Google Drive da Lua. O arquivo fica guardado numa pasta com o seu nome, com sigilo profissional.</p>
+<label class="mr-aceite"><input type="checkbox" id="mr-aceite"> <span>Concordo em enviar minhas respostas para a nutricionista Lua Leite (CRN/DF 16507), que vai usá-las apenas no meu acompanhamento nutricional.</span></label>
+<button class="mr-botao mr-botao-principal" type="button" id="mr-enviar" disabled>Enviar para o Google Drive da Lua</button>
+<span class="mr-status" id="mr-status" aria-live="polite"></span>
+</section>
 <footer class="mr-rodape">
 <p class="mr-assina">Com carinho, Lua</p>
 <p class="mr-dados">Nutricionista · CRN/DF 16507 · @lualeitenutri · Águas Claras, Brasília/DF e online</p>
@@ -281,5 +303,49 @@ function calc(){var c={B:0,E:0,N:0,A:0},n=0;for(var i=0;i<3;i++){if(st['q'+i]){c
  return top[0]}
 function show(){var r=calc(),p=st.ver||r;document.querySelectorAll('.bn-perfil').forEach(function(d){d.hidden=d.dataset.p!==p});document.getElementById('bn-vazio').hidden=!!p}
 show();document.addEventListener('mr:mudou',show);})();</script>
+<script>
+(function(){
+var URL_DRIVE="", TOKEN="udDuQNWppl6gWY0mLLanhhZN", LIB='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+var st=window.mrState||{}, titulo=document.title;
+function fmtData(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?m[3]+'-'+m[2]+'-'+m[1]:''}
+function hoje(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear()}
+function nome(){return (st.nome||'').trim()}
+function arquivo(){return [titulo,nome()||null,fmtData(st.data)||hoje()].filter(Boolean).join(' – ').replace(/[\\/:*?"<>|]/g,'-')}
+window.mrArquivo=arquivo;
+window.addEventListener('beforeprint',function(){document.title=arquivo()});
+window.addEventListener('afterprint',function(){document.title=titulo});
+var bp=document.getElementById('imprimir');if(bp)bp.addEventListener('click',function(){document.title=arquivo();setTimeout(function(){document.title=titulo},1500)},true);
+function carregar(){return new Promise(function(ok,err){if(window.html2pdf)return ok();var s=document.createElement('script');s.src=LIB;s.onload=ok;s.onerror=function(){err(new Error('Não consegui carregar o gerador de PDF.'))};document.head.appendChild(s)})}
+function preparar(){
+ var orig=document.querySelector('.mr-folha'),box=document.createElement('div');box.className='mr-pdf-box';
+ var c=orig.cloneNode(true);box.appendChild(c);
+ c.querySelectorAll('.mr-envio,.mr-mais,.mr-noprint,template,button,.fd-busca').forEach(function(n){n.remove()});
+ c.querySelectorAll('details').forEach(function(d){d.open=true});
+ var oi=orig.querySelectorAll('input,textarea,select'),ci=c.querySelectorAll('input,textarea,select');
+ for(var i=0;i<ci.length;i++){var o=oi[i],n=ci[i];if(!o||!n)continue;
+  if(n.type==='radio'||n.type==='checkbox'){n.checked=o.checked;if(o.checked)n.setAttribute('checked','');continue}
+  var v=n.tagName==='SELECT'?(o.selectedIndex>0?o.options[o.selectedIndex].text:''):(o.type==='date'?fmtData(o.value).replace(/-/g,'/'):o.value);
+  var d=document.createElement('div');d.className='mr-pdf-val';d.textContent=v||' ';n.replaceWith(d)}
+ document.body.appendChild(box);return box}
+function gerar(){return carregar().then(function(){var box=preparar(),land=document.body.dataset.land==='1';
+ var opt={margin:[10,10,12,10],filename:arquivo()+'.pdf',image:{type:'jpeg',quality:0.88},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:720},jsPDF:{unit:'mm',format:'a4',orientation:land?'landscape':'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.mr-campo','.mr-bloco','.pl-q','tr','.mr-aviso','.rd-area','.fd-cat','.mr-secao']}};
+ return window.html2pdf().set(opt).from(box.firstChild).outputPdf('datauristring').then(function(u){box.remove();return u.split(',')[1]},function(e){box.remove();throw e})})}
+window.mrGerarPDF=gerar;
+var framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+var sec=document.getElementById('mr-envio');if(!sec||!URL_DRIVE||framed)return;
+sec.hidden=false;
+var ac=document.getElementById('mr-aceite'),bt=document.getElementById('mr-enviar'),ss=document.getElementById('mr-status');
+function msg(t,erro){ss.textContent=t;ss.classList.toggle('erro',!!erro)}
+ac.addEventListener('change',function(){bt.disabled=!ac.checked});
+bt.addEventListener('click',function(){
+ if(!nome()){msg('Preencha o seu nome no topo da página antes de enviar.',true);var f=document.getElementById('f-nome');if(f){f.focus();f.scrollIntoView({block:'center'})}return}
+ bt.disabled=true;msg('Gerando o PDF…');
+ gerar().then(function(b64){msg('Enviando para o Google Drive…');
+  return fetch(URL_DRIVE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:TOKEN,paciente:nome(),ferramenta:titulo,arquivo:arquivo(),pdf:b64})})
+   .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.erro||'erro');msg('Enviado! Seu PDF foi salvo na pasta "'+j.pasta+'". Obrigada.')})})
+ .catch(function(e){msg('Não foi possível enviar agora. Confira a sua internet e tente de novo, ou use “Imprimir ou salvar PDF” e mande o arquivo para a Lua.',true);console.error(e)})
+ .then(function(){bt.disabled=!ac.checked})});
+})();
+</script>
 </body>
 </html>
