@@ -224,9 +224,9 @@ details.mr-acc>div{padding:0 var(--space-6) var(--space-4);font-size:15px}
 .mr-envio .mr-botao[disabled]{opacity:.55;cursor:not-allowed}
 .mr-envio .mr-status{display:block;font:14px/1.5 var(--font-body);color:var(--sage-texto);margin-top:var(--space-2);min-height:21px}
 .mr-envio .mr-status.erro{color:var(--terra-texto)}
-.mr-pdf-box{position:absolute;left:0;top:0;width:720px;background:#fff;z-index:-1}
+.mr-pdf-box{position:absolute;left:0;top:0;width:718px;background:#fff;z-index:-1}
 .mr-pdf-capa{position:fixed;inset:0;z-index:99999;background:rgba(250,246,240,.96);display:flex;align-items:center;justify-content:center;font:500 22px/1.3 var(--font-display);color:var(--ink)}
-.mr-pdf-box .mr-folha{margin:0;box-shadow:none;border-radius:0;padding:24px 40px;max-width:none}
+.mr-folha.mr-pdf{margin:0!important;box-shadow:none!important;border-radius:0!important;padding:8px 24px!important;max-width:none!important;width:718px!important;box-sizing:border-box!important}
 .mr-pdf-val{display:block;white-space:pre-wrap;word-break:break-word;min-height:24px;margin-top:6px;padding:6px 12px;border:1px solid var(--linha);border-radius:6px;background:#fff;font:15px/1.6 var(--font-body);color:var(--ink)}
 .mr-tabela .mr-pdf-val{border:0;margin:0;padding:6px 10px;font-size:12px}
 @media print{.mr-envio{display:none!important}}
@@ -319,7 +319,7 @@ var bp=document.getElementById('imprimir');if(bp)bp.addEventListener('click',fun
 function carregar(){return new Promise(function(ok,err){if(window.html2pdf)return ok();var s=document.createElement('script');s.src=LIB;s.onload=ok;s.onerror=function(){err(new Error('Não consegui carregar o gerador de PDF.'))};document.head.appendChild(s)})}
 function preparar(){
  var orig=document.querySelector('.mr-folha'),box=document.createElement('div');box.className='mr-pdf-box';
- var c=orig.cloneNode(true);box.appendChild(c);
+ var c=orig.cloneNode(true);c.classList.add('mr-pdf');box.appendChild(c);
  c.querySelectorAll('.mr-envio,.mr-mais,.mr-noprint,template,button,.fd-busca').forEach(function(n){n.remove()});
  c.querySelectorAll('details').forEach(function(d){d.open=true});
  var os=orig.querySelectorAll('svg'),cs=c.querySelectorAll('svg');
@@ -338,7 +338,7 @@ function preparar(){
 function gerar(){var capa=document.createElement('div');capa.className='mr-pdf-capa';capa.textContent='Gerando o seu PDF…';document.body.appendChild(capa);var sy=window.scrollY;window.scrollTo(0,0);
  function fim(){capa.remove();window.scrollTo(0,sy)}
  return carregar().then(function(){return new Promise(function(r){setTimeout(r,60)})}).then(function(){var box=preparar(),land=document.body.dataset.land==='1';
- var opt={margin:[10,10,12,10],filename:arquivo()+'.pdf',image:{type:'jpeg',quality:0.88},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:0,windowWidth:720},jsPDF:{unit:'mm',format:'a4',orientation:land?'landscape':'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.mr-campo','.mr-bloco','.pl-q','tr','.mr-aviso','.rd-area','.fd-cat','.mr-secao','img','.bn-res','.dc-bar','.cr-mito']}};
+ var opt={margin:[10,10,12,10],filename:arquivo()+'.pdf',image:{type:'jpeg',quality:0.88},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:0,windowWidth:718,width:718},jsPDF:{unit:'mm',format:'a4',orientation:land?'landscape':'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.mr-campo','.mr-bloco','.pl-q','tr','.mr-aviso','.rd-area','.fd-cat','.mr-secao','img','.bn-res','.dc-bar','.cr-mito']}};
  return new Promise(function(r){setTimeout(r,120)}).then(function(){return window.html2pdf().set(opt).from(box.firstChild).outputPdf('datauristring')}).then(function(u){box.remove();fim();return u.split(',')[1]},function(e){box.remove();fim();throw e})},function(e){fim();throw e})}
 window.mrGerarPDF=gerar;
 var framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
