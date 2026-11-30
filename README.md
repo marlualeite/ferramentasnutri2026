@@ -34,6 +34,10 @@ Cada ferramenta é uma página interativa: a paciente preenche na tela, as respo
 - [Manual dos FODMAPs](manual-dos-fodmaps/)
 - [Manual da Creatina](manual-da-creatina/)
 
+## Design system
+
+- [Design system da marca](design-system/) (página web) · [baixar em PDF](design-system/Design-System-Lua-Leite-Nutricionista.pdf)
+
 ## Como está organizado
 
 - `index.html`: página inicial com todas as ferramentas.

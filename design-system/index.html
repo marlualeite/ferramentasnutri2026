@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System · Lua Leite Nutricionista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--terra:#c4845a;--terra-light:#d9a07e;--terra-muted:#edd5c2;--sage:#8a9e7f;--sage-light:#b5c7ac;--sage-muted:#dae5d5;
+--creme:#faf6f0;--branco:#fff;--ink:#2c2420;--ink-soft:#5c4f48;--ink-muted:#9c8e86;--terra-texto:#9a5f38;--sage-texto:#5e7354;--linha:#ece4d8;
+--display:'Cormorant Garamond','Crimson Text',Georgia,serif;--body:'DM Sans',sans-serif;--mono:'DM Mono','DejaVu Sans Mono',monospace}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink-soft);font-size:10.5pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:16mm 16mm 14mm;background:var(--creme);position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:center;font:500 7.5pt var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);border-bottom:1px solid var(--linha);padding-bottom:4mm;margin-bottom:9mm}
+.top img{height:9mm}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font:7.5pt var(--mono);color:var(--ink-muted);border-top:1px solid var(--linha);padding-top:3mm}
+.sec{display:grid;grid-template-columns:14mm 1fr 62mm;align-items:end;gap:4mm;margin-bottom:8mm}
+.sec .n{font:9pt var(--mono);color:var(--terra-texto);padding-bottom:2mm}
+.sec h2{font:500 30pt/1 var(--display);color:var(--ink);margin:0}
+.sec p{margin:0;font-size:9pt;color:var(--ink-soft);line-height:1.45}
+.lbl{font:600 7.5pt var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);margin:6mm 0 3mm}
+h3{font:500 15pt/1.2 var(--display);color:var(--ink);margin:0 0 2mm}
+/* capa */
+.capa{padding:0;flex-direction:row}
+.capa .l{width:56%;background:var(--ink);color:var(--creme);padding:18mm 14mm;display:flex;flex-direction:column}
+.capa .r{width:44%;background:var(--terra-muted);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.capa .eb{font:600 7.5pt var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--terra-light)}
+.capa h1{font:500 46pt/1.02 var(--display);margin:auto 0 8mm;color:var(--creme)}
+.capa h1 em{font-style:italic;color:var(--terra-light)}
+.capa .l p{font-size:10.5pt;color:#e6ddd3;max-width:88mm;margin:0 0 14mm}
+.capa .meta{font:8pt var(--mono);color:var(--ink-muted)}
+.capa .disc{width:62mm;height:62mm;border-radius:50%;background:var(--creme);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(44,36,32,.08)}
+.capa .disc img{width:50mm}
+.capa .big{position:absolute;bottom:-20mm;right:-6mm;font:500 150pt/1 var(--display);color:var(--terra-light);opacity:.35}
+.capa .ver{position:absolute;bottom:12mm;left:0;right:0;text-align:center;font:8pt var(--mono);color:var(--terra-texto)}
+/* logo */
+.logo-hero{background:var(--branco);border-radius:4mm;padding:14mm;display:flex;justify-content:center;border:1px solid var(--linha)}
+.logo-hero img{width:120mm}
+.logo-row{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:5mm}
+.logo-row div{border-radius:4mm;height:38mm;display:flex;align-items:center;justify-content:center}
+.logo-row img{width:62mm}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:3mm 8mm;font-size:9pt}
+.rules div{padding-left:5mm;position:relative}
+.rules div:before{content:"";position:absolute;left:0;top:2.2mm;width:2mm;height:2mm;border-radius:50%;background:var(--terra)}
+.rules .no:before{background:var(--ink-muted)}
+.chips{display:flex;gap:4mm}
+.chip{flex:1;border-radius:3mm;overflow:hidden;border:1px solid var(--linha);background:var(--branco)}
+.chip i{display:block;height:14mm}
+.chip b{display:block;font:600 8pt var(--body);color:var(--ink);padding:2mm 3mm 0}
+.chip span{display:block;font:7.5pt var(--mono);color:var(--ink-muted);padding:0 3mm 2.5mm}
+/* paleta */
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:3.5mm}
+.sw{border-radius:3mm;overflow:hidden;background:var(--branco);border:1px solid var(--linha)}
+.sw i{display:block;height:22mm}
+.sw b{display:block;font:600 8.5pt var(--body);color:var(--ink);padding:2.5mm 3mm 0}
+.sw code{display:block;font:7.5pt var(--mono);color:var(--ink-soft);padding:0 3mm}
+.sw span{display:block;font-size:7.5pt;color:var(--ink-muted);padding:.5mm 3mm 2.5mm;line-height:1.3}
+.bar{display:flex;height:9mm;border-radius:2mm;overflow:hidden;border:1px solid var(--linha)}
+.cap{font:7.5pt var(--mono);color:var(--ink-muted);margin-top:1.5mm}
+.add{font-size:8.5pt;background:var(--branco);border:1px solid var(--linha);border-radius:3mm;padding:3.5mm 4mm;margin-top:5mm}
+.add code{font:7.5pt var(--mono)}
+/* tipo */
+.spec{display:grid;grid-template-columns:1fr;gap:1mm;border-bottom:1px solid var(--linha);padding-bottom:5mm;margin-bottom:5mm}
+.spec .k{font:600 7.5pt var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.spec .d{font-size:8pt;color:var(--ink-muted)}
+.scale div{display:grid;grid-template-columns:24mm 1fr 30mm;align-items:baseline;border-bottom:1px solid var(--linha);padding:1.6mm 0}
+.scale code{font:7.5pt var(--mono);color:var(--terra-texto)}
+.scale .v{font:7.5pt var(--mono);color:var(--ink-muted);text-align:right}
+/* espaço */
+.sp div{display:grid;grid-template-columns:24mm 1fr 52mm;align-items:center;padding:2.2mm 0;border-bottom:1px solid var(--linha)}
+.sp code{font:7.5pt var(--mono);color:var(--terra-texto)}
+.sp i{display:block;height:4mm;background:var(--terra);border-radius:1mm}
+.sp span{font-size:8pt;color:var(--ink-muted);text-align:right}
+.rad{display:flex;gap:8mm;margin-top:3mm}
+.rad div{text-align:center;font:7.5pt var(--mono);color:var(--ink-muted)}
+.rad i{display:block;width:30mm;height:18mm;background:var(--terra-muted);border:1.5px solid var(--terra);margin-bottom:2mm}
+/* componentes */
+.btn{display:inline-flex;align-items:center;height:10mm;padding:0 6mm;border-radius:99px;font:700 9.5pt var(--body);margin-right:3mm}
+.bp{background:var(--terra);color:var(--creme)}
+.bs{border:1.5px solid var(--terra);color:var(--terra-texto);background:var(--creme)}
+.bt{background:#f1ebe2;color:var(--ink);font-weight:500}
+.tag{display:inline-flex;align-items:center;height:6.5mm;padding:0 4mm;border-radius:99px;font:600 7.5pt var(--body);margin-right:2mm}
+.tt{background:var(--terra-muted);color:var(--terra-texto)}.ts{background:var(--sage-muted);color:var(--sage-texto)}.tn{background:#f1ebe2;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.card .img{height:30mm;border-radius:3mm;background:linear-gradient(135deg,var(--terra-muted),#f3e3d6)}
+.card .e{font:600 7.5pt var(--body);color:var(--terra-texto);margin-top:3mm}
+.card h4{font:600 13pt/1.2 var(--display);color:var(--ink);margin:1mm 0}
+.card p{font-size:8.5pt;margin:0 0 3mm}
+.dep{border-top:2mm solid var(--terra);padding-top:4mm}
+.dep q{font:italic 14pt/1.35 var(--display);color:var(--ink);display:block}
+.dep cite{display:block;font:600 8pt var(--body);color:var(--ink);font-style:normal;margin-top:3mm}
+.dep cite span{font-weight:400;color:var(--ink-muted)}
+.av{border-radius:3mm;padding:3.5mm 5mm;font-size:9pt;color:var(--ink);display:flex;gap:2.5mm;align-items:flex-start;margin-bottom:3mm}
+.av svg{flex:none;width:5mm;height:5mm;margin-top:.3mm}
+.av.d{background:var(--terra-muted)}.av.d svg{color:var(--terra-texto)}
+.av.o{background:var(--sage-muted)}.av.o svg{color:var(--sage-texto)}
+.mini{background:var(--branco);border:1px solid var(--linha);border-radius:3mm;padding:5mm}
+.mini .q{font:500 12pt var(--display);color:var(--ink)}
+.mini .fld{height:16mm;border:1px solid var(--linha);border-radius:1.5mm;margin-top:2mm;background:repeating-linear-gradient(transparent 0 7.5mm,var(--linha) 7.5mm 8mm)}
+.esc{display:flex;gap:1.6mm;margin-top:2mm}
+.esc span{width:7mm;height:7mm;border-radius:50%;border:1px solid var(--linha);display:flex;align-items:center;justify-content:center;font:500 7pt var(--body);background:var(--branco)}
+.esc .on{background:var(--terra);border-color:var(--terra);color:var(--creme);font-weight:700}
+/* icones */
+.ic{display:grid;grid-template-columns:repeat(8,1fr);gap:3mm}
+.ic figure{margin:0;text-align:center;font-size:7.5pt;color:var(--ink-muted)}
+.ic figure div{height:17mm;border:1px solid var(--linha);border-radius:3mm;background:var(--branco);display:flex;align-items:center;justify-content:center;margin-bottom:1.5mm}
+.ic svg{width:7mm;height:7mm;color:var(--terra)}
+.sizes{display:flex;gap:6mm;align-items:flex-end;margin-top:2mm}
+.sizes div{text-align:center;font:7.5pt var(--mono);color:var(--ink-muted)}
+/* foto */
+.ph{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:38mm 38mm;gap:3mm}
+.ph div{border-radius:3mm;display:flex;align-items:flex-end;padding:3mm;font:600 7pt var(--body);letter-spacing:.12em;text-transform:uppercase}
+.ph .a{grid-row:span 2;background:var(--terra);color:var(--creme)}
+.ph .b{background:var(--sage);color:var(--creme)}.ph .c{background:var(--terra-muted);color:var(--terra-texto)}
+.ph .e{background:var(--ink-soft);color:var(--creme)}.ph .f{background:var(--sage-light);color:var(--ink)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:6mm}
+.four b{display:flex;align-items:center;gap:1.5mm;font:600 8.5pt var(--body);color:var(--ink);margin-bottom:1mm}
+.four b:before{content:"";width:2mm;height:2mm;border-radius:50%;background:var(--terra)}
+.four div:nth-child(2) b:before{background:var(--sage)}
+.four div:nth-child(4) b:before{background:var(--ink-muted)}
+.four p{margin:0;font-size:8pt;line-height:1.45}
+/* voz */
+.pil{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--linha);border-radius:3mm;overflow:hidden;background:var(--branco)}
+.pil div{padding:4mm;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.pil div:nth-child(3n){border-right:0}.pil div:nth-child(n+4){border-bottom:0}
+.pil b{display:block;font:italic 500 14pt var(--display);color:var(--terra-texto);margin-bottom:1mm}
+.pil p{margin:0;font-size:8.5pt}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:6mm}
+.cmp div{border-radius:3mm;padding:5mm;border:1px solid var(--linha)}
+.cmp .x{background:#f1ebe2}.cmp .y{background:var(--branco)}
+.cmp small{display:flex;align-items:center;gap:1.5mm;font:600 7.5pt var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:2mm}
+.cmp small:before{content:"";width:2mm;height:2mm;border-radius:50%;background:var(--ink-muted)}
+.cmp .y small:before{background:var(--sage)}
+.cmp q{font:italic 13pt/1.4 var(--display);color:var(--ink)}
+.words{display:flex;flex-wrap:wrap;gap:2mm}
+.words span{font-size:8.5pt;padding:1.5mm 3.5mm;border-radius:99px}
+.wu span{background:var(--sage-muted);color:var(--sage-texto)}
+.we span{background:#f1ebe2;color:var(--ink-muted);text-decoration:line-through}
+/* aplicação */
+.app{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.ig{background:var(--branco);border:1px solid var(--linha);border-radius:3mm;overflow:hidden}
+.ig .h{display:flex;align-items:center;gap:2.5mm;padding:3mm;font-size:8pt;color:var(--ink)}
+.ig .h i{width:8mm;height:8mm;border-radius:50%;background:var(--terra-muted);display:flex;align-items:center;justify-content:center}
+.ig .h i img{width:7mm}
+.ig .im{height:62mm;background:var(--terra);display:flex;align-items:flex-end;padding:6mm;color:var(--creme);font:500 19pt/1.1 var(--display)}
+.ig .im em{color:var(--terra-muted)}
+.ig .c{padding:3mm;font-size:8pt}
+.em{background:var(--branco);border:1px solid var(--linha);border-radius:3mm;overflow:hidden}
+.em .h{background:var(--terra-muted);padding:4mm;display:flex;justify-content:center;border-bottom:3px solid var(--terra)}
+.em .h img{height:10mm}
+.em .b{padding:5mm;font-size:8.5pt}
+.em .b .btn{height:8.5mm;font-size:8.5pt;margin:3mm 0}
+.em .s{border-top:1px solid var(--linha);padding:3mm 5mm;font:italic 11pt var(--display);color:var(--ink);text-align:center}
+.em .s span{display:block;font:7.5pt var(--body);color:var(--ink-muted);font-style:normal}
+.mat{grid-column:span 2;display:grid;grid-template-columns:70mm 1fr;gap:6mm;align-items:center}
+.sheet{background:var(--branco);border:1px solid var(--linha);border-radius:3mm;padding:6mm;text-align:center;box-shadow:0 4px 18px rgba(44,36,32,.06)}
+.sheet img{width:34mm}
+.sheet .eb{font:600 6pt var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--terra-texto);margin-top:3mm}
+.sheet .t{font:500 14pt var(--display);color:var(--ink);border-bottom:1px solid var(--linha);padding-bottom:2mm}
+.sheet .t em{font-style:normal;color:var(--terra)}
+.sheet .l{height:2mm;background:var(--linha);border-radius:1mm;margin:3mm 0 0}
+.sheet .l.s{width:60%}
+
+@media screen{
+ html{background:#e9e2d8}
+ body{padding:56px 16px 32px}
+ .page{margin:0 auto 24px;box-shadow:0 2px 6px rgba(44,36,32,.06),0 16px 40px rgba(44,36,32,.10);border-radius:6px}
+ .barra{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:8px;padding:8px;background:rgba(250,246,240,.95);border-bottom:1px solid var(--linha);backdrop-filter:blur(6px)}
+ .barra a{display:inline-flex;align-items:center;height:36px;padding:0 18px;border-radius:99px;font:700 13px var(--body);text-decoration:none;border:1.5px solid var(--terra);color:var(--terra-texto);background:var(--creme)}
+ .barra a.p{background:var(--terra);color:var(--creme)}
+}
+@media screen and (max-width:820px){
+ .page{width:100%;height:auto;min-height:0;padding:28px 20px}
+ .page.capa{padding:0}.capa{flex-direction:column}.capa .l{padding:32px 24px}.capa .r{padding:32px 0 56px}.capa .ver{bottom:16px;padding:0 12px}.capa .disc{width:200px;height:200px}.capa .disc img{width:160px}.capa .l,.capa .r{width:100%}.capa .r{min-height:300px}.capa h1{font-size:34pt;margin:28px 0}
+ .sec{grid-template-columns:1fr;gap:6px}.sec h2{font-size:26pt}
+ .pal{grid-template-columns:repeat(2,1fr)}.ic{grid-template-columns:repeat(4,1fr)}
+ .two,.app,.cmp,.logo-row,.rules{grid-template-columns:1fr}.mat{grid-column:auto;grid-template-columns:1fr}
+ .four{grid-template-columns:1fr 1fr}.pil{grid-template-columns:1fr}.pil div{border-right:0!important;border-bottom:1px solid var(--linha)!important}
+ .ph{grid-template-columns:1fr 1fr;grid-template-rows:auto}.ph div{min-height:90px}.ph .a{grid-row:auto;grid-column:1/-1}
+ .chips{flex-wrap:wrap}.chip{flex:1 1 40%}.scale div{grid-template-columns:1fr;gap:2px}.scale .v{text-align:left}.sp div{grid-template-columns:20mm 1fr}.sp span{grid-column:1/-1;text-align:left}
+ .logo-hero img{width:100%}.rad{flex-wrap:wrap}
+}
+@media print{.barra{display:none}}
+</style>
+</head>
+<body>
+<nav class="barra"><a href="../">← Ferramentas</a><a class="p" href="Design-System-Lua-Leite-Nutricionista.pdf" download>Baixar PDF</a></nav>
+
+<!-- CAPA -->
+<section class="page capa">
+  <div class="l">
+    <div class="eb">Design system · Lua Leite Nutricionista</div>
+    <h1>Cada detalhe comunica <em>quem você é.</em></h1>
+    <p>Um sistema vivo de identidade visual e linguagem para a marca de Lua Leite, criado para ser consistente, humano e reconhecível em qualquer ponto de contato.</p>
+    <div class="meta">CRN/DF 16507 · @lualeitenutri<br>Versão 2.0 · novembro de 2026</div>
+  </div>
+  <div class="r">
+    <div class="big">L</div>
+    <div class="disc"><img src="../assets/logo-lua-leite-nutricionista.png" alt="Lua Leite Nutricionista"></div>
+    <div class="ver">Águas Claras, Brasília/DF · Online para todo o Brasil</div>
+  </div>
+</section>
+
+<!-- 00 LOGO -->
+<section class="page">
+  <div class="top"><span>Design system · Lua Leite</span><img src="../assets/logo-lua-leite-nutricionista.png" alt=""></div>
+  <div class="sec"><span class="n">00</span><h2>Logo</h2><p>O nome em traço fino e arredondado, com uma onda que nasce no oliva, termina no terracota e brota em duas folhas.</p></div>
+  <div class="logo-hero"><img src="../assets/logo-lua-leite-nutricionista.png" alt="Logo Lua Leite Nutricionista"></div>
+  <div class="logo-row">
+    <div style="background:var(--terra-muted)"><img src="../assets/logo-lua-leite-nutricionista.png" alt=""></div>
+    <div style="background:var(--ink)"><img src="../assets/logo-lua-leite-nutricionista-clara.png" alt=""></div>
+  </div>
+  <div class="cap" style="display:flex;justify-content:space-between"><span>Versão principal · sobre creme, branco ou terra muted</span><span>Versão clara · sobre ink e no tema escuro</span></div>
+  <div class="lbl">Cores da logo · referência</div>
+  <div class="chips">
+    <div class="chip"><i style="background:#4f260c"></i><b>Marrom</b><span>#4F260C · nome</span></div>
+    <div class="chip"><i style="background:#c26837"></i><b>Terracota</b><span>#C26837 · Nutricionista e onda</span></div>
+    <div class="chip"><i style="background:#7f8031"></i><b>Oliva</b><span>#7F8031 · broto e onda</span></div>
+  </div>
+  <div class="lbl">Regras de uso</div>
+  <div class="rules">
+    <div>Largura mínima de 160px na tela e 40mm no papel.</div>
+    <div>Respiro em volta de pelo menos a altura do "L".</div>
+    <div>Sempre sobre creme, branco, terra muted ou ink (versão clara).</div>
+    <div>Arquivos em PNG transparente, nas versões principal e clara.</div>
+    <div class="no">Não recolorir, não esticar, não girar.</div>
+    <div class="no">Não separar o broto do nome nem aplicar sobre foto movimentada.</div>
+  </div>
+  <div class="foot"><span>Lua Leite Nutricionista</span><span>Design system v2.0 · 2026</span></div>
+</section>
+
+<!-- 01 PALETA -->
+<section class="page">
+  <div class="top"><span>Design system · Lua Leite</span><img src="../assets/logo-lua-leite-nutricionista.png" alt=""></div>
+  <div class="sec"><span class="n">01</span><h2>Paleta de cores</h2><p>Tons orgânicos inspirados em terra, folhagem e luz natural.</p></div>
+  <div class="pal">
+    <div class="sw"><i style="background:#c4845a"></i><b>Terra</b><code>#C4845A</code><span>Primária · CTA</span></div>
+    <div class="sw"><i style="background:#d9a07e"></i><b>Terra Light</b><code>#D9A07E</code><span>Hover · Gradientes</span></div>
+    <div class="sw"><i style="background:#edd5c2"></i><b>Terra Muted</b><code>#EDD5C2</code><span>Fundos · Tags</span></div>
+    <div class="sw"><i style="background:#8a9e7f"></i><b>Sage</b><code>#8A9E7F</code><span>Secundária</span></div>
+    <div class="sw"><i style="background:#b5c7ac"></i><b>Sage Light</b><code>#B5C7AC</code><span>Apoio · Ícones</span></div>
+    <div class="sw"><i style="background:#dae5d5"></i><b>Sage Muted</b><code>#DAE5D5</code><span>Fundos neutros</span></div>
+    <div class="sw"><i style="background:#faf6f0;border-bottom:1px solid var(--linha)"></i><b>Creme</b><code>#FAF6F0</code><span>Background global</span></div>
+    <div class="sw"><i style="background:#2c2420"></i><b>Ink</b><code>#2C2420</code><span>Texto · Headers</span></div>
+    <div class="sw"><i style="background:#5c4f48"></i><b>Ink Soft</b><code>#5C4F48</code><span>Corpo de texto</span></div>
+    <div class="sw"><i style="background:#9c8e86"></i><b>Ink Muted</b><code>#9C8E86</code><span>Metadados</span></div>
+  </div>
+  <div class="lbl">Proporção de uso · conteúdo claro</div>
+  <div class="bar"><i style="flex:60;background:#faf6f0"></i><i style="flex:20;background:#fff;border-left:1px solid var(--linha)"></i><i style="flex:12;background:#edd5c2"></i><i style="flex:8;background:#c4845a"></i></div>
+  <div class="cap">Creme 60% · Branco 20% · Terra Muted 12% · Terra 8%</div>
+  <div class="lbl">Proporção de uso · conteúdo escuro</div>
+  <div class="bar"><i style="flex:55;background:#2c2420"></i><i style="flex:25;background:#5c4f48"></i><i style="flex:20;background:#c4845a"></i></div>
+  <div class="cap">Ink 55% · Ink Soft 25% · Terra 20%</div>
+  <div class="add"><b style="color:var(--ink)">Legibilidade.</b> Terra, Sage e Ink Muted servem para formas, ícones, títulos grandes e metadados. Para texto pequeno em terra ou verde, use <code>terra-texto #9A5F38</code> e <code>sage-texto #5E7354</code>, que passam de 4,5:1 sobre a creme. No tema escuro, a terra sobre o ink já serve como texto (4,9:1).</div>
+  <div class="foot"><span>Lua Leite Nutricionista</span><span>Design system v2.0 · 2026</span></div>
+</section>
+
+<!-- 02 TIPOGRAFIA -->
+<section class="page">
+  <div class="top"><span>Design system · Lua Leite</span><img src="../assets/logo-lua-leite-nutricionista.png" alt=""></div>
+  <div class="sec"><span class="n">02</span><h2>Tipografia</h2><p>Duas famílias: display com alma e elegância, corpo com clareza e leveza.</p></div>
+  <div class="spec"><span class="k">Display · Cormorant Garamond</span><span class="d">Serif · Editorial · Uso: headlines, pull quotes, títulos de seção</span>
+    <div style="font:500 30pt/1.1 var(--display);color:var(--ink);margin-top:2mm">Comer bem é <span style="color:var(--terra)">cuidar de si.</span></div>
+    <div style="font:italic 15pt var(--display);color:var(--ink-soft)">"Seu corpo é seu lar mais permanente."</div></div>
+  <div class="spec"><span class="k">Body · DM Sans</span><span class="d">Sans-serif · Humanista · Uso: corpo, legendas, UI, navegação</span>
+    <div style="font-size:10.5pt;margin-top:2mm">Nutrição funcional com base científica e olhar humano. Cada plano alimentar é único porque cada pessoa é única, com sua história, seu ritmo e suas necessidades.</div>
+    <div style="font-size:8.5pt;color:var(--ink-muted)">Nutricionista · CRN/DF 16507 · @lualeitenutri</div></div>
+  <div class="spec"><span class="k">Mono · DM Mono</span><span class="d">Monospace · Técnica · Uso: tokens, labels, metadados</span>
+    <div style="font:8.5pt var(--mono);color:var(--terra-texto);margin-top:2mm">--terra: #C4845A &nbsp; --font-display: Cormorant &nbsp; --space-8: 32px</div></div>
+  <div class="lbl" style="margin-top:2mm">Escala tipográfica</div>
+  <div class="scale">
+    <div><code>--text-6xl</code><span style="font:500 40pt/1 var(--display);color:var(--ink)">Lua Leite</span><span class="v">5.5rem / 88px</span></div>
+    <div><code>--text-4xl</code><span style="font:500 24pt/1.1 var(--display);color:var(--ink)">Nutrição humanizada</span><span class="v">3rem / 48px</span></div>
+    <div><code>--text-2xl</code><span style="font:500 16pt var(--display);color:var(--ink)">Sua saúde, sua história</span><span class="v">1.75rem / 28px</span></div>
+    <div><code>--text-xl</code><span style="font:500 13pt var(--display);color:var(--ink)">Plano alimentar personalizado</span><span class="v">1.375rem / 22px</span></div>
+    <div><code>--text-base</code><span style="font-size:10pt">Texto corrido de parágrafo, descrições e conteúdo editorial.</span><span class="v">1rem / 16px</span></div>
+    <div><code>--text-sm</code><span style="font-size:8.5pt">Legenda, label de formulário, caption</span><span class="v">0.875rem / 14px</span></div>
+    <div><code>--text-xs</code><span style="font:600 7.5pt var(--body);letter-spacing:.12em">TAG · LABEL · EYEBROW</span><span class="v">0.75rem / 12px</span></div>
+  </div>
+  <div class="foot"><span>Lua Leite Nutricionista</span><span>Design system v2.0 · 2026</span></div>
+</section>
+
+<!-- 03 ESPAÇAMENTO -->
+<section class="page">
+  <div class="top"><span>Design system · Lua Leite</span><img src="../assets/logo-lua-leite-nutricionista.png" alt=""></div>
+  <div class="sec"><span class="n">03</span><h2>Espaçamento</h2><p>Escala de 4px. O espaço respira, organiza e comunica hierarquia.</p></div>
+  <div class="sp">
+    <div><code>--space-1</code><i style="width:1.2mm"></i><span>4px</span></div>
+    <div><code>--space-2</code><i style="width:2.4mm"></i><span>8px</span></div>
+    <div><code>--space-4</code><i style="width:4.8mm"></i><span>16px</span></div>
+    <div><code>--space-6</code><i style="width:7.2mm"></i><span>24px</span></div>
+    <div><code>--space-8</code><i style="width:9.6mm"></i><span>32px · padrão interno de card</span></div>
+    <div><code>--space-12</code><i style="width:14.4mm"></i><span>48px · separação de blocos</span></div>
+    <div><code>--space-16</code><i style="width:19.2mm"></i><span>64px · espaço entre seções</span></div>
+    <div><code>--space-24</code><i style="width:28.8mm"></i><span>96px · padding de seção</span></div>
+    <div><code>--space-32</code><i style="width:38.4mm"></i><span>128px · hero / splash</span></div>
+  </div>
+  <div class="lbl" style="margin-top:10mm">Cantos</div>
+  <div class="rad">
+    <div><i style="border-radius:1.6mm"></i>--radius-sm · 6px<br>campos, células</div>
+    <div><i style="border-radius:3.2mm"></i>--radius-md · 12px<br>cards, avisos</div>
+    <div><i style="border-radius:99px"></i>--radius-full<br>botões, tags</div>
+  </div>
+  <div class="lbl" style="margin-top:10mm">Sombra</div>
+  <div style="display:flex;gap:8mm;align-items:center">
+    <div style="width:60mm;height:28mm;background:#fff;border-radius:3.2mm;box-shadow:0 1px 2px rgba(44,36,32,.05),0 8px 24px rgba(44,36,32,.08)"></div>
+    <div style="font-size:9pt"><code style="font:7.5pt var(--mono);color:var(--terra-texto)">--sombra-card</code><br>Só em cards e na folha dos materiais, na tela. Some na impressão.</div>
+  </div>
+  <div class="foot"><span>Lua Leite Nutricionista</span><span>Design system v2.0 · 2026</span></div>
+</section>
+
+<!-- 04 COMPONENTES -->
+<section class="page">
+  <div class="top"><span>Design system · Lua Leite</span><img src="../assets/logo-lua-leite-nutricionista.png" alt=""></div>
+  <div class="sec"><span class="n">04</span><h2>Componentes</h2><p>Peças reutilizáveis que compõem toda a comunicação visual da marca.</p></div>
+  <div class="lbl" style="margin-top:0">Botões</div>
+  <div><span class="btn bp">Agendar consulta</span><span class="btn bs">Saiba mais</span><span class="btn bt">Ver todos</span></div>
+  <div class="lbl">Tags e badges</div>
+  <div><span class="tag tt">Nutrição</span><span class="tag ts">Bem-estar</span><span class="tag tn">Receitas</span><span class="tag tt">Emagrecimento</span><span class="tag ts">Saúde da mulher</span></div>
+  <div class="lbl">Card de conteúdo · depoimento</div>
+  <div class="two">
+    <div class="card"><div class="img"></div><div class="e">Nutrição Funcional</div><h4>Como o intestino afeta seu humor</h4><p>O eixo intestino-cérebro é real e poderoso. Descubra como a alimentação influencia seu bem-estar emocional.</p><span class="btn bp" style="height:8mm;font-size:8.5pt">Ler mais</span></div>
+    <div class="dep"><q>Aprendi a comer de verdade, sem neura com comida.</q><cite>Nome da paciente · <span>Paciente há 8 meses</span></cite><div class="cap" style="margin-top:3mm">Modelo. Use só depoimentos reais e autorizados.</div></div>
+  </div>
+  <div class="lbl">Avisos e alertas</div>
+  <div class="av d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg><div><b>Dica da Lua:</b> Inclua proteína em todas as refeições para manter a saciedade e preservar a massa muscular.</div></div>
+  <div class="av o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div><b>Consulta confirmada</b> — Seu agendamento para quinta-feira às 14h foi recebido. Te vejo em breve!</div></div>
+  <div class="lbl">Peças dos materiais (páginas vivas)</div>
+  <div class="two">
+    <div class="mini"><div style="font:600 6.5pt var(--body);letter-spacing:.12em;color:var(--terra-texto)">PERGUNTA 3</div><div class="q">O que a comida representa para você hoje?</div><div class="fld"></div></div>
+    <div class="mini"><div class="q">De 0 a 10, quanto você se sente pronta para mudar?</div><div class="esc"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span class="on">7</span><span>8</span><span>9</span><span>10</span></div><div class="cap">Também: cabeçalho, títulos de etapa, listas de marcar, tabela e rodapé.</div></div>
+  </div>
+  <div class="foot"><span>Lua Leite Nutricionista</span><span>Design system v2.0 · 2026</span></div>
+</section>
+
+<!-- 05 ÍCONES -->
+<section class="page">
+  <div class="top"><span>Design system · Lua Leite</span><img src="../assets/logo-lua-leite-nutricionista.png" alt=""></div>
+  <div class="sec"><span class="n">05</span><h2>Ícones</h2><p>Traço fino (1,5px), arredondado e orgânico. Stroke na cor Terra. Nunca preenchidos.</p></div>
+  <div class="ic">
+    <figure><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/><path d="M3.2 12H9l.5-1 2 4.5 2-7 1.5 3.5h5.3"/></svg></div>Saúde</figure>
+    <figure><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>Consulta</figure>
+    <figure><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg></div>Plano</figure>
+    <figure><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div>Vídeo</figure>
+    <figure><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>Refeição</figure>
+    <figure><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg></div>Natural</figure>
+    <figure><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 21.7a.5.5 0 0 0 .9 0l6.5-19a.5.5 0 0 0-.6-.6l-19 6.5a.5.5 0 0 0 0 .9l7.9 3.2a2 2 0 0 1 1.1 1.1ZM21.9 2.1 11 13"/></svg></div>Enviar</figure>
+    <figure><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>Paciente</figure>
+  </div>
+  <div class="two" style="margin-top:8mm">
+    <div><div class="lbl" style="margin-top:0">Regras de uso</div>
+      <div class="rules" style="grid-template-columns:1fr">
+        <div>Sempre stroke, nunca fill sólido.</div>
+        <div>Stroke de 1,5px no padrão e 1px nos tamanhos pequenos.</div>
+        <div>Tamanhos: 16 · 20 · 24 · 32px.</div>
+        <div>Cor: Terra (#C4845A). Apoio: Sage (#8A9E7F).</div>
+      </div></div>
+    <div><div class="lbl" style="margin-top:0">Biblioteca</div>
+      <p style="font-size:9pt;margin:0"><b style="color:var(--ink)">Lucide Icons</b> · lucide.dev · licença MIT · código aberto. Traço consistente com a identidade da marca.</p>
+      <div class="sizes" style="margin-top:5mm">
+        <div><svg style="width:16px;height:16px;color:var(--terra)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg><br>16</div>
+        <div><svg style="width:20px;height:20px;color:var(--terra)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg><br>20</div>
+        <div><svg style="width:24px;height:24px;color:var(--terra)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg><br>24</div>
+        <div><svg style="width:32px;height:32px;color:var(--sage)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg><br>32 · sage</div>
+      </div></div>
+  </div>
+  <div class="foot"><span>Lua Leite Nutricionista</span><span>Design system v2.0 · 2026</span></div>
+</section>
+
+<!-- 06 FOTOGRAFIA -->
+<section class="page">
+  <div class="top"><span>Design system · Lua Leite</span><img src="../assets/logo-lua-leite-nutricionista.png" alt=""></div>
+  <div class="sec"><span class="n">06</span><h2>Fotografia e imagem</h2><p>Luz natural, cores quentes, composição com respiro. A imagem comunica antes da palavra.</p></div>
+  <div class="ph">
+    <div class="a">Protagonista · Editorial</div><div class="b">Natureza</div><div class="c">Lifestyle</div><div class="e">Contraste</div><div class="f">Flat lay</div>
+  </div>
+  <div class="four">
+    <div><b>Luz natural obrigatória</b><p>Sempre luz do dia, lateral ou difusa. Evite flash direto. Temperatura de cor quente (5000–6000K).</p></div>
+    <div><b>Composição com respiro</b><p>Deixe espaço negativo. Prefira composições abertas, com regra dos terços. Nunca centralize tudo.</p></div>
+    <div><b>Tratamento de cor</b><p>Tons quentes e levemente dessaturados, com preset consistente. Sombras puxadas para o terroso, luzes em creme.</p></div>
+    <div><b>O que evitar</b><p>Filtros exagerados, cor azulada ou fria, bancos de imagem genéricos, fotos posadas demais.</p></div>
+  </div>
+  <div class="foot"><span>Lua Leite Nutricionista</span><span>Design system v2.0 · 2026</span></div>
+</section>
+
+<!-- 07 TOM DE VOZ -->
+<section class="page">
+  <div class="top"><span>Design system · Lua Leite</span><img src="../assets/logo-lua-leite-nutricionista.png" alt=""></div>
+  <div class="sec"><span class="n">07</span><h2>Tom de voz</h2><p>Lua fala como uma amiga especialista: acolhedora, sem enrolação, sempre do lado da paciente.</p></div>
+  <div class="pil">
+    <div><b>Acolhedora</b><p>Cria segurança e conforto. Nunca julgamento.</p></div>
+    <div><b>Clara</b><p>Linguagem acessível, sem jargão. Ciência traduzida.</p></div>
+    <div><b>Encorajadora</b><p>Celebra pequenos passos. Humanidade antes de protocolo.</p></div>
+    <div><b>Autêntica</b><p>Sem fórmulas milagrosas. Honestidade como marca.</p></div>
+    <div><b>Especialista</b><p>Autoridade sem arrogância. Faz questão de compartilhar.</p></div>
+    <div><b>Calorosa</b><p>Usa "você", lembra nomes, personaliza cada interação.</p></div>
+  </div>
+  <div class="cmp">
+    <div class="x"><small>Não soa como Lua</small><q>A ingestão calórica deve ser monitorada para garantir o déficit necessário ao processo de emagrecimento. Consulte seu médico antes de iniciar qualquer dieta.</q></div>
+    <div class="y"><small>Isso é Lua</small><q>Emagrecer não é sobre comer menos — é sobre comer certo para o seu corpo. Vamos descobrir juntas o que faz sentido pra você?</q></div>
+  </div>
+  <div class="lbl">Palavras que usamos</div>
+  <div class="words wu"><span>juntas</span><span>descobrir</span><span>seu corpo</span><span>cuidar</span><span>perceber</span><span>sentir</span><span>pequeno passo</span><span>real</span><span>humano</span><span>você merece</span></div>
+  <div class="lbl">Palavras que evitamos</div>
+  <div class="words we"><span>emagrecer rápido</span><span>proibido</span><span>perfeito</span><span>déficit calórico</span><span>protocolo</span><span>fraqueza</span></div>
+  <div class="foot"><span>Lua Leite Nutricionista</span><span>Design system v2.0 · 2026</span></div>
+</section>
+
+<!-- 08 APLICAÇÃO -->
+<section class="page">
+  <div class="top"><span>Design system · Lua Leite</span><img src="../assets/logo-lua-leite-nutricionista.png" alt=""></div>
+  <div class="sec"><span class="n">08</span><h2>Aplicação real</h2><p>O sistema em ação, juntando tudo em peças reais de comunicação.</p></div>
+  <div class="app">
+    <div><div class="lbl" style="margin-top:0">Post Instagram</div>
+      <div class="ig"><div class="h"><i><img src="../assets/logo-lua-leite-nutricionista.png" alt=""></i><b>lualeitenutri</b><span style="color:var(--ink-muted)">Nutricionista</span></div>
+      <div class="im"><span>Você não precisa <em>sofrer</em> pra ter saúde.</span></div>
+      <div class="c"><b>lualeitenutri</b> Essa semana atendi 3 pacientes que achavam que "fazer dieta" significava passar fome. Vamos conversar sobre isso? <span style="color:var(--terra-texto)">#nutricaofuncional #lualeitenutri</span></div></div></div>
+    <div><div class="lbl" style="margin-top:0">E-mail marketing</div>
+      <div class="em"><div class="h"><img src="../assets/logo-lua-leite-nutricionista.png" alt=""></div>
+      <div class="b"><p style="margin:0 0 2mm"><b style="color:var(--ink)">Oi, Ana!</b> Sabe aquele momento em que você olha pro prato e pensa: "será que tô fazendo certo?" Essa semana preparei um guia gratuito com 5 trocas simples que fazem mais diferença do que qualquer dieta restritiva.</p><span class="btn bp">Quero o guia</span></div>
+      <div class="s">Com carinho, Lua<span>Nutricionista · CRN/DF 16507 · @lualeitenutri</span></div></div></div>
+    <div class="mat"><div class="sheet"><img src="../assets/logo-lua-leite-nutricionista.png" alt=""><div class="eb">Coaching nutricional</div><div class="t">A grande <em>jornada</em></div><div class="l"></div><div class="l s"></div><div class="l"></div><div class="l s"></div></div>
+      <div><div class="lbl" style="margin-top:0">Materiais para pacientes · páginas vivas</div><p style="font-size:9pt;margin:0">Fundo creme e folha branca, com cabeçalho (logo, CRN e @lualeitenutri), título em Cormorant com uma palavra em terra, perguntas com linhas de caderno e no máximo um aviso por página. A paciente preenche na tela, o que ela escreve fica salvo no navegador dela, e ela pode imprimir ou salvar em PDF (A4, margem de 18mm).</p></div></div>
+  </div>
+  <div class="foot"><span>Lua Leite Nutricionista</span><span>Design system v2.0 · 2026 · Todos os tokens são variáveis CSS</span></div>
+</section>
+</body>
+</html>
