@@ -1,3 +1,252 @@
 {
-  "laminas": []
+  "laminas": [
+    {
+      "arquivo": "arquivos/gestacao-e-saude-da-mulher/avaliacao-antropometrica-de-gestantes.pdf",
+      "titulo": "Como interpretar a avaliação antropométrica de gestantes",
+      "tema": "Gestação e saúde da mulher",
+      "descricao": "Leitura dos dados antropométricos e curvas da gestante, campo a campo.",
+      "tipo": "pdf",
+      "capa": "capas/avaliacao-antropometrica-de-gestantes.jpg"
+    },
+    {
+      "arquivo": "arquivos/gestacao-e-saude-da-mulher/complicacoes-do-diabetes-gestacional.pdf",
+      "titulo": "Complicações do diabetes gestacional",
+      "tema": "Gestação e saúde da mulher",
+      "descricao": "Riscos maternos, fetais e neonatais do DMG.",
+      "tipo": "pdf",
+      "capa": "capas/complicacoes-do-diabetes-gestacional.jpg"
+    },
+    {
+      "arquivo": "arquivos/gestacao-e-saude-da-mulher/disruptores-endocrinos-na-fertilidade-feminina.pdf",
+      "titulo": "Disruptores endócrinos na fertilidade feminina",
+      "tema": "Gestação e saúde da mulher",
+      "descricao": "O que são, onde estão e como afetam a fertilidade.",
+      "tipo": "pdf",
+      "capa": "capas/disruptores-endocrinos-na-fertilidade-feminina.jpg"
+    },
+    {
+      "arquivo": "arquivos/gestacao-e-saude-da-mulher/estroboloma-e-metabolismo-do-estrogenio.pdf",
+      "titulo": "Estroboloma e equilíbrio hormonal feminino",
+      "tema": "Gestação e saúde da mulher",
+      "descricao": "Como a microbiota intestinal participa do metabolismo do estrogênio.",
+      "tipo": "pdf",
+      "capa": "capas/estroboloma-e-metabolismo-do-estrogenio.jpg"
+    },
+    {
+      "arquivo": "arquivos/gestacao-e-saude-da-mulher/funcoes-dos-hormonios-ovarianos.pdf",
+      "titulo": "Funções dos hormônios ovarianos",
+      "tema": "Gestação e saúde da mulher",
+      "descricao": "Estrogênio e progesterona: o que cada um faz no corpo da mulher.",
+      "tipo": "pdf",
+      "capa": "capas/funcoes-dos-hormonios-ovarianos.jpg"
+    },
+    {
+      "arquivo": "arquivos/gestacao-e-saude-da-mulher/ganho-de-peso-gestacional.pdf",
+      "titulo": "Ganho de peso gestacional na população brasileira",
+      "tema": "Gestação e saúde da mulher",
+      "descricao": "Curvas e faixas brasileiras de ganho de peso por IMC pré-gestacional.",
+      "tipo": "pdf",
+      "capa": "capas/ganho-de-peso-gestacional.jpg"
+    },
+    {
+      "arquivo": "arquivos/gestacao-e-saude-da-mulher/lipedema.pdf",
+      "titulo": "Lipedema",
+      "tema": "Gestação e saúde da mulher",
+      "descricao": "Definição, classificação, diagnóstico e conduta nutricional.",
+      "tipo": "pdf",
+      "capa": "capas/lipedema.jpg"
+    },
+    {
+      "arquivo": "arquivos/gestacao-e-saude-da-mulher/nutricao-e-miomas-uterinos.pdf",
+      "titulo": "Nutrição e miomas uterinos",
+      "tema": "Gestação e saúde da mulher",
+      "descricao": "O que é o mioma e os fatores alimentares associados.",
+      "tipo": "pdf",
+      "capa": "capas/nutricao-e-miomas-uterinos.jpg"
+    },
+    {
+      "arquivo": "arquivos/gestacao-e-saude-da-mulher/saude-ossea-na-mulher-madura.pdf",
+      "titulo": "Saúde óssea na mulher madura",
+      "tema": "Gestação e saúde da mulher",
+      "descricao": "Fatores que aceleram a perda óssea e a nutrição para proteger os ossos.",
+      "tipo": "pdf",
+      "capa": "capas/saude-ossea-na-mulher-madura.jpg"
+    },
+    {
+      "arquivo": "arquivos/infancia-e-adolescencia/aplv-e-abordagens-nutricionais.pdf",
+      "titulo": "APLV: o que é e abordagens nutricionais",
+      "tema": "Infância e adolescência",
+      "descricao": "Alergia à proteína do leite de vaca: diagnóstico e manejo alimentar.",
+      "tipo": "pdf",
+      "capa": "capas/aplv-e-abordagens-nutricionais.jpg"
+    },
+    {
+      "arquivo": "arquivos/infancia-e-adolescencia/desenvolvimento-alimentar-tipico-e-no-tea.pdf",
+      "titulo": "Desenvolvimento alimentar: típico e no TEA",
+      "tema": "Infância e adolescência",
+      "descricao": "Marcos alimentares por faixa etária em crianças neurotípicas e autistas.",
+      "tipo": "pdf",
+      "capa": "capas/desenvolvimento-alimentar-tipico-e-no-tea.jpg"
+    },
+    {
+      "arquivo": "arquivos/infancia-e-adolescencia/nutrientes-do-desenvolvimento-infantil.pdf",
+      "titulo": "Nutrientes marcadores do desenvolvimento infantil",
+      "tema": "Infância e adolescência",
+      "descricao": "Ferro, cálcio e outros nutrientes-chave no crescimento.",
+      "tipo": "pdf",
+      "capa": "capas/nutrientes-do-desenvolvimento-infantil.jpg"
+    },
+    {
+      "arquivo": "arquivos/infancia-e-adolescencia/obesidade-na-infancia-e-adolescencia.pdf",
+      "titulo": "Obesidade na infância e adolescência",
+      "tema": "Infância e adolescência",
+      "descricao": "Estratégias nutricionais e comportamentais no tratamento.",
+      "tipo": "pdf",
+      "capa": "capas/obesidade-na-infancia-e-adolescencia.jpg"
+    },
+    {
+      "arquivo": "arquivos/obesidade-e-apetite/deficiencias-apos-cirurgia-bariatrica.pdf",
+      "titulo": "Deficiências de vitaminas e minerais após bariátrica",
+      "tema": "Obesidade e apetite",
+      "descricao": "As carências mais frequentes depois da cirurgia e o que acompanhar.",
+      "tipo": "pdf",
+      "capa": "capas/deficiencias-apos-cirurgia-bariatrica.jpg"
+    },
+    {
+      "arquivo": "arquivos/obesidade-e-apetite/indicacao-dos-analogos-de-glp-1.pdf",
+      "titulo": "Indicação de cada análogo de GLP-1",
+      "tema": "Obesidade e apetite",
+      "descricao": "As “canetas” para diabetes tipo 2 e obesidade: qual é indicada para quê.",
+      "tipo": "pdf",
+      "capa": "capas/indicacao-dos-analogos-de-glp-1.jpg"
+    },
+    {
+      "arquivo": "arquivos/obesidade-e-apetite/novas-diretrizes-diagnostico-obesidade.pdf",
+      "titulo": "Novas diretrizes de diagnóstico para obesidade",
+      "tema": "Obesidade e apetite",
+      "descricao": "Obesidade pré-clínica e clínica: os novos critérios.",
+      "tipo": "pdf",
+      "capa": "capas/novas-diretrizes-diagnostico-obesidade.jpg"
+    },
+    {
+      "arquivo": "arquivos/obesidade-e-apetite/regulacao-da-fome-e-saciedade.pdf",
+      "titulo": "Regulação da fome e da saciedade",
+      "tema": "Obesidade e apetite",
+      "descricao": "Hipotálamo, hormônios e sinais que controlam o apetite.",
+      "tipo": "pdf",
+      "capa": "capas/regulacao-da-fome-e-saciedade.jpg"
+    },
+    {
+      "arquivo": "arquivos/diabetes-metabolismo-e-inflamacao/gorduras-alimentares-e-saude-cardiovascular.pdf",
+      "titulo": "Gorduras alimentares e saúde cardiovascular",
+      "tema": "Diabetes, metabolismo e inflamação",
+      "descricao": "Tipos de gordura, fontes e efeitos no coração.",
+      "tipo": "pdf",
+      "capa": "capas/gorduras-alimentares-e-saude-cardiovascular.jpg"
+    },
+    {
+      "arquivo": "arquivos/diabetes-metabolismo-e-inflamacao/metas-individualizadas-no-diabetes.pdf",
+      "titulo": "Metas individualizadas no diabetes",
+      "tema": "Diabetes, metabolismo e inflamação",
+      "descricao": "Alvos glicêmicos ajustados por idade e condição clínica.",
+      "tipo": "pdf",
+      "capa": "capas/metas-individualizadas-no-diabetes.jpg"
+    },
+    {
+      "arquivo": "arquivos/diabetes-metabolismo-e-inflamacao/micronutrientes-e-metabolismo-da-glicose.pdf",
+      "titulo": "Micronutrientes no metabolismo da glicose",
+      "tema": "Diabetes, metabolismo e inflamação",
+      "descricao": "Cromo, selênio e outros minerais na tolerância à glicose.",
+      "tipo": "pdf",
+      "capa": "capas/micronutrientes-e-metabolismo-da-glicose.jpg"
+    },
+    {
+      "arquivo": "arquivos/diabetes-metabolismo-e-inflamacao/inflamacao-cronica-de-baixo-grau.pdf",
+      "titulo": "Sistema imune e inflamação crônica de baixo grau",
+      "tema": "Diabetes, metabolismo e inflamação",
+      "descricao": "Principais causas e consequências da inflamação silenciosa.",
+      "tipo": "pdf",
+      "capa": "capas/inflamacao-cronica-de-baixo-grau.jpg"
+    },
+    {
+      "arquivo": "arquivos/saude-intestinal/hormonios-gastrointestinais.pdf",
+      "titulo": "Hormônios gastrointestinais e suas funções",
+      "tema": "Saúde intestinal",
+      "descricao": "Onde cada hormônio é liberado e o que ele faz.",
+      "tipo": "pdf",
+      "capa": "capas/hormonios-gastrointestinais.jpg"
+    },
+    {
+      "arquivo": "arquivos/saude-intestinal/sii-e-probioticos-vivos.pdf",
+      "titulo": "Síndrome do intestino irritável e probióticos",
+      "tema": "Saúde intestinal",
+      "descricao": "O que é a SII e como os probióticos vivos podem ajudar.",
+      "tipo": "pdf",
+      "capa": "capas/sii-e-probioticos-vivos.jpg"
+    },
+    {
+      "arquivo": "arquivos/comportamento-alimentar/modelo-transteorico.pdf",
+      "titulo": "Modelo transteórico",
+      "tema": "Comportamento alimentar",
+      "descricao": "Os estágios de prontidão para a mudança de comportamento.",
+      "tipo": "pdf",
+      "capa": "capas/modelo-transteorico.jpg"
+    },
+    {
+      "arquivo": "arquivos/nutricao-esportiva/periodizacao-nutricional-no-esporte.pdf",
+      "titulo": "Periodização nutricional no esporte",
+      "tema": "Nutrição esportiva",
+      "descricao": "Energia e macros em cada fase do treinamento.",
+      "tipo": "pdf",
+      "capa": "capas/periodizacao-nutricional-no-esporte.jpg"
+    },
+    {
+      "arquivo": "arquivos/nutricao-esportiva/recomendacoes-de-proteina.pdf",
+      "titulo": "Recomendações de proteína",
+      "tema": "Nutrição esportiva",
+      "descricao": "Necessidades de proteína em g/kg/dia por fase da vida e para quem treina (ISSN).",
+      "tipo": "pdf",
+      "capa": "capas/recomendacoes-de-proteina.jpg"
+    },
+    {
+      "arquivo": "arquivos/envelhecimento/fisiopatologia-do-envelhecimento.pdf",
+      "titulo": "Fisiopatologia do envelhecimento",
+      "tema": "Envelhecimento",
+      "descricao": "Os processos celulares que explicam o envelhecimento e onde a nutrição entra.",
+      "tipo": "pdf",
+      "capa": "capas/fisiopatologia-do-envelhecimento.jpg"
+    },
+    {
+      "arquivo": "arquivos/envelhecimento/sarcopenia-desnutricao-e-caquexia.pdf",
+      "titulo": "Sarcopenia, desnutrição e caquexia",
+      "tema": "Envelhecimento",
+      "descricao": "Diferenças e semelhanças entre as três condições.",
+      "tipo": "pdf",
+      "capa": "capas/sarcopenia-desnutricao-e-caquexia.jpg"
+    },
+    {
+      "arquivo": "arquivos/pele-e-unhas/nutricao-no-cuidado-da-pele.pdf",
+      "titulo": "Nutrição no cuidado da pele",
+      "tema": "Pele e unhas",
+      "descricao": "Nutrientes e hábitos que protegem a pele do envelhecimento, da radiação UV e da poluição.",
+      "tipo": "pdf",
+      "capa": "capas/nutricao-no-cuidado-da-pele.jpg"
+    },
+    {
+      "arquivo": "arquivos/pele-e-unhas/sinais-e-sintomas-nas-unhas.pdf",
+      "titulo": "Sinais e sintomas nas unhas",
+      "tema": "Pele e unhas",
+      "descricao": "Manchas e alterações nas unhas e as carências ou condições que podem indicar.",
+      "tipo": "pdf",
+      "capa": "capas/sinais-e-sintomas-nas-unhas.jpg"
+    },
+    {
+      "arquivo": "arquivos/gestao-do-consultorio/ferramentas-de-organizacao.pdf",
+      "titulo": "Ferramentas para otimizar a sua organização",
+      "tema": "Gestão do consultório",
+      "descricao": "Apps e métodos para a rotina de atendimentos e do consultório.",
+      "tipo": "pdf",
+      "capa": "capas/ferramentas-de-organizacao.jpg"
+    }
+  ]
 }
