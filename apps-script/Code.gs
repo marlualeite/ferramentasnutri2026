@@ -1,10 +1,10 @@
 /**
  * Ferramentas Nutricionais · Lua Leite
- * Recebe o PDF enviado pelas ferramentas do site e salva no Google Drive,
- * dentro de "Ferramentas Nutricionais – Pacientes" / <nome da paciente>.
+ * Recebe o PDF enviado pelas ferramentas e questionários do site e salva no Google Drive,
+ * dentro de "Consultório Lua Leite Nutri" / "Pacientes" / <nome da paciente>.
  */
 const TOKEN = 'udDuQNWppl6gWY0mLLanhhZN';
-const PASTA_RAIZ = 'Ferramentas Nutricionais – Pacientes';
+const PASTA_PACIENTES_ID = '1-sMnv5BbKfIJvHdOHisFb_em2ZJGn2Pp'; // Consultório Lua Leite Nutri › Pacientes
 
 function doPost(e) {
   try {
@@ -12,7 +12,7 @@ function doPost(e) {
     if (d.token !== TOKEN) return resposta({ ok: false, erro: 'acesso negado' });
     if (!d.pdf) return resposta({ ok: false, erro: 'arquivo vazio' });
     const paciente = limpar(d.paciente) || 'Sem nome';
-    const raiz = pasta(DriveApp.getRootFolder(), PASTA_RAIZ);
+    const raiz = DriveApp.getFolderById(PASTA_PACIENTES_ID);
     const destino = pasta(raiz, paciente);
     const nomeArquivo = (limpar(d.arquivo) || limpar(d.ferramenta) || 'Ferramenta') + '.pdf';
     const blob = Utilities.newBlob(Utilities.base64Decode(d.pdf), 'application/pdf', nomeArquivo);

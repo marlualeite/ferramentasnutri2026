@@ -6,6 +6,9 @@ Cada ferramenta é uma página interativa: a paciente preenche na tela, as respo
 
 ## Ferramentas
 
+**Questionários de pré-consulta**
+- [Raio-X Saúde da Mulher](raio-x-saude-da-mulher/)
+
 **Autoavaliação**
 - [Roda da Saúde](roda-da-saude/)
 - [Checklist da Nutrição Gentil](checklist-da-nutricao-gentil/)
@@ -44,6 +47,10 @@ Cada ferramenta é uma página interativa: a paciente preenche na tela, as respo
 - Uma pasta por ferramenta, cada uma com o seu `index.html`. As páginas não dependem de nenhum outro arquivo (a logo vai embutida), então dá para abrir, copiar ou enviar cada uma sozinha.
 - `assets/`: a logo em PNG, nas versões principal e clara.
 - Visual: design system Marlua (Cormorant Garamond, DM Sans e DM Mono; terra, sage e creme).
+
+## Envio do PDF para o Drive
+
+O script em `apps-script/Code.gs` salva cada PDF em **Consultório Lua Leite Nutri › Pacientes › nome da paciente**. Depois de mudar o script, publique uma nova versão da mesma implantação (Implantar → Gerenciar implantações → editar → Nova versão) para o link continuar o mesmo.
 
 ## Publicar como site (GitHub Pages)
 
