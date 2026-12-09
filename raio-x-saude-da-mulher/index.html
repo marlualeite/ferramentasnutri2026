@@ -393,7 +393,7 @@ var stOk={set textContent(t){document.getElementById('rx-ok-st').textContent=t},
 var bx=document.getElementById('rx-baixar');
 if(bx)bx.addEventListener('click',function(){salvar(bx,document.getElementById('mr-status'))});
 var ok=document.getElementById('rx-ok');
-window.rxSucesso=function(){var n=String(st.nome||'').trim().split(/\s+/)[0];document.getElementById('rx-ok-txt').textContent=(n?'Obrigada, '+n+'! ':'Obrigada! ')+'Seu questionário chegou direitinho para mim.';document.getElementById('rx-ok-st').textContent='';ok.classList.add('on');document.getElementById('rx-ok-voltar').focus()};
+window.rxSucesso=function(){var n=String(st['nome']||st.nome||'').trim().split(/\s+/)[0];document.getElementById('rx-ok-txt').textContent=(n?'Obrigada, '+n+'! ':'Obrigada! ')+'Seu questionário chegou direitinho para mim.';document.getElementById('rx-ok-st').textContent='';ok.classList.add('on');document.getElementById('rx-ok-voltar').focus()};
 document.getElementById('rx-ok-voltar').addEventListener('click',function(){ok.classList.remove('on')});
 document.getElementById('rx-ok-baixar').addEventListener('click',function(){var b=this,aberto=!pdfPronto;if(aberto)ok.classList.remove('on');salvar(b,stOk);if(aberto){var w=setInterval(function(){if(!document.querySelector('.mr-pdf-capa')){clearInterval(w);ok.classList.add('on')}},300)}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')ok.classList.remove('on')});

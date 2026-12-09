@@ -8,6 +8,8 @@ Cada ferramenta é uma página interativa: a paciente preenche na tela, as respo
 
 **Questionários de pré-consulta**
 - [Raio-X Saúde da Mulher](raio-x-saude-da-mulher/)
+- [Mapa da Longevidade](mapa-da-longevidade/)
+- [Check-up Canetas Emagrecedoras](check-up-canetas-glp1/)
 
 **Autoavaliação**
 - [Roda da Saúde](roda-da-saude/)
