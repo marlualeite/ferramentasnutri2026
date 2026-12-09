@@ -300,10 +300,10 @@ details.mr-acc>div{padding:0 var(--space-6) var(--space-4);font-size:15px}
 <div class="mr-campo" data-req="1" data-q="r_jantar"><label class="mr-pergunta mr-p-sm" for="f-r_jantar">Jantar ou lanche da noite <span class="rx-req" aria-hidden="true">*</span></label><textarea id="f-r_jantar" rows="3" data-k="r_jantar"></textarea></div>
 <section class="mr-envio mr-noprint" id="mr-envio" hidden>
 <h2>Enviar para a Lua</h2>
-<p>Quando terminar, envie suas respostas em PDF direto para a Lua. O arquivo fica guardado numa pasta com o seu nome, com sigilo profissional.</p>
+<p>Quando terminar, envie suas respostas em PDF direto para a Lua. Se preferir, baixe o PDF e me mande pelo WhatsApp. O arquivo fica guardado numa pasta com o seu nome, com sigilo profissional.</p>
 <label class="mr-aceite"><input type="checkbox" id="mr-aceite"> <span>Concordo em enviar minhas respostas para a nutricionista Lua Leite (CRN/DF 16507), que vai usá-las apenas no meu acompanhamento nutricional.</span></label>
 <button class="mr-botao mr-botao-principal" type="button" id="mr-enviar" disabled>Enviar minhas respostas</button>
-<span class="mr-status" id="mr-status" aria-live="polite"></span>
+<button class="mr-botao mr-botao-secundario" type="button" id="rx-baixar" style="margin-left:var(--space-2)">Baixar meu PDF</button><span class="mr-status" id="mr-status" aria-live="polite"></span>
 </section>
 <footer class="mr-rodape">
 <p class="mr-assina">Com carinho, Lua</p>
@@ -355,6 +355,16 @@ function resp(c){var k=c.dataset.q;if(c.dataset.tipo==='m'){return [].some.call(
 function prog(){var cs=document.querySelectorAll('[data-q]'),n=0;cs.forEach(function(c){if(resp(c))n++});document.getElementById('rx-barra').style.width=(n/cs.length*100)+'%'}
 prog();document.addEventListener('mr:mudou',function(){prog();document.querySelectorAll('.rx-falta').forEach(function(c){if(resp(c))c.classList.remove('rx-falta')})});
 var bt=document.getElementById('mr-enviar');
+var bx=document.getElementById('rx-baixar');
+if(bx)bx.addEventListener('click',function(){var s=document.getElementById('mr-status');
+ if(!String(st.nome||'').trim()){s.textContent='Preencha o seu nome no começo do questionário antes de baixar.';s.classList.add('erro');document.getElementById('f-nome').scrollIntoView({block:'center'});return}
+ if(!window.mrGerarPDF){s.textContent='Não consegui preparar o PDF. Use “Imprimir ou salvar PDF” no topo da página.';s.classList.add('erro');return}
+ bx.disabled=true;s.classList.remove('erro');s.textContent='Gerando o seu PDF…';
+ window.mrGerarPDF().then(function(b64){var bin=atob(b64),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  var url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'})),a=document.createElement('a');a.href=url;a.download=(window.mrArquivo?window.mrArquivo():'Raio-X Saúde da Mulher')+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000);
+  s.textContent='PDF baixado! Agora é só me mandar pelo WhatsApp: (61) 99318-5328.'})
+ .catch(function(e){console.error(e);s.textContent='Não consegui gerar o PDF agora. Use “Imprimir ou salvar PDF” no topo da página.';s.classList.add('erro')})
+ .then(function(){bx.disabled=false})});
 if(bt)bt.addEventListener('click',function(ev){var falta=[].filter.call(document.querySelectorAll('[data-req]'),function(c){return !resp(c)});
  document.querySelectorAll('.rx-falta').forEach(function(c){c.classList.remove('rx-falta')});
  if(falta.length){ev.stopImmediatePropagation();falta.forEach(function(c){c.classList.add('rx-falta')});
