@@ -311,9 +311,9 @@ details.mr-acc>div{padding:0 var(--space-6) var(--space-4);font-size:15px}
 <div class="mr-campo" data-req="1" data-q="r_jantar"><label class="mr-pergunta mr-p-sm" for="f-r_jantar">Jantar ou lanche da noite <span class="rx-req" aria-hidden="true">*</span></label><textarea id="f-r_jantar" rows="3" data-k="r_jantar"></textarea></div>
 <section class="mr-envio mr-noprint" id="mr-envio" hidden>
 <h2>Enviar para a Lua</h2>
-<p>Quando terminar, envie suas respostas em PDF direto para a Lua. Se preferir, toque em “Baixar meu PDF” e depois em “Salvar ou enviar o PDF” para guardar no celular ou me mandar pelo WhatsApp. O arquivo fica guardado numa pasta com o seu nome, com sigilo profissional.</p>
+<p>Quando terminar, envie suas respostas em PDF direto para a Lua. Se preferir, toque em “Salvar ou enviar o PDF” para guardar no celular ou me mandar pelo WhatsApp. O arquivo fica guardado numa pasta com o seu nome, com sigilo profissional.</p>
 <label class="mr-aceite"><input type="checkbox" id="mr-aceite"> <span>Concordo em enviar minhas respostas para a nutricionista Lua Leite (CRN/DF 16507), que vai usá-las apenas no meu acompanhamento nutricional.</span></label>
-<div class="mr-acoes"><button class="mr-botao mr-botao-principal" type="button" id="mr-enviar" disabled>Enviar minhas respostas</button><button class="mr-botao mr-botao-secundario" type="button" id="rx-baixar">Baixar meu PDF</button><button class="mr-botao mr-botao-principal rx-pronto" type="button" hidden>Salvar ou enviar o PDF</button></div>
+<div class="mr-acoes"><button class="mr-botao mr-botao-principal" type="button" id="mr-enviar" disabled>Enviar minhas respostas</button><button class="mr-botao mr-botao-secundario" type="button" id="rx-baixar">Salvar ou enviar o PDF</button></div>
 <span class="mr-status" id="mr-status" aria-live="polite"></span>
 </section>
 <footer class="mr-rodape">
@@ -321,7 +321,7 @@ details.mr-acc>div{padding:0 var(--space-6) var(--space-4);font-size:15px}
 <p class="mr-dados">Nutricionista · CRN/DF 16507 · @lualeitenutri · Águas Claras, Brasília/DF e online</p>
 </footer>
 </main>
-<div class="rx-ok" id="rx-ok" role="dialog" aria-modal="true" aria-labelledby="rx-ok-t"><div class="rx-ok-card"><div class="rx-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h2 id="rx-ok-t">Recebi suas respostas!</h2><p id="rx-ok-txt">Obrigada! Seu questionário chegou direitinho para mim.</p><p>Na consulta a gente conversa sobre tudo com calma. Se quiser falar comigo antes, é só me chamar no WhatsApp: (61) 99318-5328.</p><div class="mr-acoes"><button class="mr-botao mr-botao-secundario" type="button" id="rx-ok-baixar">Baixar uma cópia em PDF</button><button class="mr-botao mr-botao-principal rx-pronto" type="button" data-st="ok" hidden>Salvar ou enviar o PDF</button><button class="mr-botao mr-botao-terciario" type="button" id="rx-ok-voltar">Voltar ao questionário</button></div><span class="rx-ok-st" id="rx-ok-st" aria-live="polite"></span><p style="margin:var(--space-6) 0 0;font-style:italic;font-family:var(--font-display);font-size:22px;color:var(--ink)">Com carinho, Lua</p></div></div>
+<div class="rx-ok" id="rx-ok" role="dialog" aria-modal="true" aria-labelledby="rx-ok-t"><div class="rx-ok-card"><div class="rx-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h2 id="rx-ok-t">Recebi suas respostas!</h2><p id="rx-ok-txt">Obrigada! Seu questionário chegou direitinho para mim.</p><p>Na consulta a gente conversa sobre tudo com calma. Se quiser falar comigo antes, é só me chamar no WhatsApp: (61) 99318-5328.</p><div class="mr-acoes"><button class="mr-botao mr-botao-secundario" type="button" id="rx-ok-baixar">Salvar ou enviar o PDF</button><button class="mr-botao mr-botao-terciario" type="button" id="rx-ok-voltar">Voltar ao questionário</button></div><span class="rx-ok-st" id="rx-ok-st" aria-live="polite"></span><p style="margin:var(--space-6) 0 0;font-style:italic;font-family:var(--font-display);font-size:22px;color:var(--ink)">Com carinho, Lua</p></div></div>
 
 <script>
 (function(){
@@ -368,31 +368,34 @@ function prog(){var cs=document.querySelectorAll('[data-q]'),n=0;cs.forEach(func
 prog();document.addEventListener('mr:mudou',function(){prog();document.querySelectorAll('.rx-falta').forEach(function(c){if(resp(c))c.classList.remove('rx-falta')})});
 var bt=document.getElementById('mr-enviar');
 var pdfPronto=null;
+document.addEventListener('mr:mudou',function(){pdfPronto=null});
 function nomeArq(){return (window.mrArquivo?window.mrArquivo():'Raio-X Saúde da Mulher')+'.pdf'}
-function entregar(s){if(!pdfPronto)return;var f=null;try{f=new File([pdfPronto],nomeArq(),{type:'application/pdf'})}catch(e){}
- if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:nomeArq()}).then(function(){s.textContent='Pronto! Se ainda não mandou, me envie pelo WhatsApp: (61) 99318-5328.'}).catch(function(e){if(e&&e.name!=='AbortError'){abrir(s)}});return}
- abrir(s)}
+var ZAP='(61) 99318-5328';
 function abrir(s){var url=URL.createObjectURL(pdfPronto),a=document.createElement('a');a.href=url;a.download=nomeArq();a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},120000);
- s.textContent='Seu PDF foi baixado (no computador, procure na pasta Downloads). Depois é só me mandar pelo WhatsApp: (61) 99318-5328.'}
-function baixar(btn,s,pronto){
- if(!String(st.nome||'').trim()){s.textContent='Preencha o seu nome no começo do questionário antes de baixar.';s.classList.add('erro');return}
+ s.textContent='Seu PDF foi salvo (no computador, fica na pasta Downloads). Se quiser, me mande pelo WhatsApp: '+ZAP+'.'}
+function entregar(s){var f=null;try{f=new File([pdfPronto],nomeArq(),{type:'application/pdf'})}catch(e){}
+ if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+  return navigator.share({files:[f],title:nomeArq()}).then(function(){s.textContent='Pronto! Se ainda não mandou, me envie pelo WhatsApp: '+ZAP+'.'}).catch(function(e){
+   if(e&&e.name==='NotAllowedError'){s.textContent='Seu PDF está pronto! Toque de novo em “Salvar ou enviar o PDF”.'}
+   else if(!e||e.name!=='AbortError'){abrir(s)}})}
+ abrir(s)}
+function salvar(btn,s){
+ if(!String(st.nome||'').trim()){s.textContent='Preencha o seu nome no começo do questionário antes de salvar o PDF.';s.classList.add('erro');document.getElementById('f-nome').scrollIntoView({block:'center'});return}
+ s.classList.remove('erro');
+ if(pdfPronto){entregar(s);return}
  if(!window.mrGerarPDF){s.textContent='Não consegui preparar o PDF. Use “Imprimir ou salvar PDF” no topo da página.';s.classList.add('erro');return}
- btn.disabled=true;s.classList.remove('erro');s.textContent='Gerando o seu PDF…';
+ btn.disabled=true;s.textContent='Preparando o seu PDF…';
  window.mrGerarPDF().then(function(b64){var bin=atob(b64),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
-  pdfPronto=new Blob([u8],{type:'application/pdf'});
-  document.querySelectorAll('.rx-pronto').forEach(function(b){b.hidden=false});
-  s.textContent='Seu PDF está pronto! Toque em “Salvar ou enviar o PDF” para guardar no celular ou mandar pelo WhatsApp.';
-  if(pronto)pronto.focus()})
+  pdfPronto=new Blob([u8],{type:'application/pdf'});btn.disabled=false;return entregar(s)})
  .catch(function(e){console.error(e);s.textContent='Não consegui gerar o PDF agora. Use “Imprimir ou salvar PDF” no topo da página.';s.classList.add('erro')})
  .then(function(){btn.disabled=false})}
-document.querySelectorAll('.rx-pronto').forEach(function(b){b.addEventListener('click',function(){entregar(b.dataset.st==='ok'?stOk:document.getElementById('mr-status'))})});
 var stOk={set textContent(t){document.getElementById('rx-ok-st').textContent=t},get classList(){return document.getElementById('rx-ok-st').classList}};
 var bx=document.getElementById('rx-baixar');
-if(bx)bx.addEventListener('click',function(){var s=document.getElementById('mr-status');if(!String(st.nome||'').trim())document.getElementById('f-nome').scrollIntoView({block:'center'});baixar(bx,s,document.querySelector('#mr-envio .rx-pronto'))});
+if(bx)bx.addEventListener('click',function(){salvar(bx,document.getElementById('mr-status'))});
 var ok=document.getElementById('rx-ok');
 window.rxSucesso=function(){var n=String(st.nome||'').trim().split(/\s+/)[0];document.getElementById('rx-ok-txt').textContent=(n?'Obrigada, '+n+'! ':'Obrigada! ')+'Seu questionário chegou direitinho para mim.';document.getElementById('rx-ok-st').textContent='';ok.classList.add('on');document.getElementById('rx-ok-voltar').focus()};
 document.getElementById('rx-ok-voltar').addEventListener('click',function(){ok.classList.remove('on')});
-document.getElementById('rx-ok-baixar').addEventListener('click',function(){var b=this;ok.classList.remove('on');baixar(b,stOk,document.querySelector('#rx-ok .rx-pronto'));var w=setInterval(function(){if(!document.querySelector('.mr-pdf-capa')){clearInterval(w);ok.classList.add('on')}},300)});
+document.getElementById('rx-ok-baixar').addEventListener('click',function(){var b=this,aberto=!pdfPronto;if(aberto)ok.classList.remove('on');salvar(b,stOk);if(aberto){var w=setInterval(function(){if(!document.querySelector('.mr-pdf-capa')){clearInterval(w);ok.classList.add('on')}},300)}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')ok.classList.remove('on')});
 if(bt)bt.addEventListener('click',function(ev){var falta=[].filter.call(document.querySelectorAll('[data-req]'),function(c){return !resp(c)});
  document.querySelectorAll('.rx-falta').forEach(function(c){c.classList.remove('rx-falta')});
