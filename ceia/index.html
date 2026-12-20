@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ceia de Natal — compras</title>
+<meta name="claude:search" content="Lista de compras compartilhada para uma ceia de Natal, dividida por grupos de convidados. Cada item pode ser marcado como comprado, ter o preço ajustado e mudar de responsável, e a página mostra o percentual das compras e o orçamento. Visual verde-pinheiro com vermelho, parecido com um checklist de festa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14211a,#eef3ef);--mut:light-dark(#5b6b61,#9fb1a5);--pine:#14452f;--pine2:light-dark(#e7f0ea,#16291f);--red:#c8102e;--gold:#e8b931;--line:light-dark(#e2e8e4,#24352b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pine);color:#fff;padding:28px 0 30px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.top h1{font-size:clamp(32px,6vw,50px)}
+.top p{margin:8px 0 0;color:#cfe3d6}
+.pct{font-family:Fraunces,Georgia,serif;font-size:clamp(48px,10vw,76px);line-height:1;text-align:right}
+.pct small{display:block;font:600 14px Figtree,sans-serif;color:#cfe3d6;margin-top:4px}
+.bar{grid-column:1/-1;height:14px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .4s}
+.nums{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 26px;font-weight:600}
+.nums b{font-size:22px;display:block;font-weight:800}
+.nums span{color:#cfe3d6;font-size:14px}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div>
+   <h1>Ceia de Natal</h1>
+   <p id="sub">Carregando a lista…</p>
+  </div>
+  <div class="pct"><span id="pct">0%</span><small>das compras feitas</small></div>
+  <div class="bar"><i id="barra"></i></div>
+  <div class="nums">
+   <div><b id="tot">R$ 0</b><span>orçamento</span></div>
+   <div><b id="ja">R$ 0</b><span>já comprado</span></div>
+   <div><b id="falta">R$ 0</b><span>falta</span></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0}
+.g{border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:var(--bg);text-align:left;display:block;width:100%}
+.g[aria-pressed=true]{border-color:var(--red);background:var(--pine2)}
+.g h2{font-size:19px}
+.g .meta{color:var(--mut);font-size:14px;margin:4px 0 8px}
+.g .mini{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.g .mini i{display:block;height:100%;background:var(--red);width:0;transition:width .4s}
+.g select{margin-top:10px;width:100%;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 8px}
+.g .tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--gold);color:#3a2b00;margin-left:6px;vertical-align:middle}
+.mover{margin-top:8px;width:100%;min-height:40px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.todos{border:0;background:none;color:var(--red);font-weight:700;cursor:pointer;padding:10px 0;min-height:44px}
+</style>
+<main class="wrap">
+ <div class="grupos" id="grupos"></div>
+ <button class="todos" id="vertodos" hidden>← Ver a lista de todo mundo</button>
+
+<style>
+.sec h2{font-size:24px;margin:22px 0 6px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sec h2 span{font:600 15px Figtree,sans-serif;color:var(--mut)}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it input[type=checkbox]{width:28px;height:28px;accent-color:var(--red);margin:8px;cursor:pointer}
+.it .nm{font-weight:600}
+.it .pr{font-size:14px;color:var(--mut)}
+.it.ok .nm{text-decoration:line-through;color:var(--mut)}
+.it .sub{font-weight:800;text-align:right;white-space:nowrap}
+.it .ctl{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.it .ctl input{width:84px;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--bg)}
+.it .ctl input.q{width:56px}
+.it .ctl select{min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 6px;max-width:190px}
+.it .del{border:0;background:none;color:var(--mut);cursor:pointer;min-width:36px;min-height:36px;font-size:20px}
+.vazio{color:var(--mut);padding:14px 0}
+.leitura .ctl input,.leitura .ctl select,.leitura .del,.leitura .add,.leitura .ctl{display:none}
+.leitura .it input[type=checkbox]{pointer-events:none}
+</style>
+ <div id="lista"><p class="vazio" id="aviso">Carregando…</p></div>
+
+<style>
+.add{margin:28px 0 40px;padding:16px;border-radius:14px;background:var(--pine2)}
+.add h2{font-size:20px;margin-bottom:10px}
+.add form{display:grid;grid-template-columns:minmax(0,2fr) 70px 100px minmax(0,1.4fr) auto;gap:8px}
+.add input,.add select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg)}
+.add button{min-height:44px;border:0;border-radius:8px;background:var(--pine);color:#fff;font-weight:700;padding:0 16px;cursor:pointer}
+@media(max-width:640px){.add form{grid-template-columns:1fr 1fr}.add #novo-nome,.add #novo-dono,.add button{grid-column:1/-1}}
+.rod{color:var(--mut);font-size:13px;padding-bottom:30px}
+</style>
+ <section class="add">
+  <h2>Adicionar item</h2>
+  <form id="form">
+   <input id="novo-nome" placeholder="Item (ex.: guardanapo)" required aria-label="Item">
+   <input id="novo-qtd" type="number" min="1" step="1" value="1" aria-label="Quantidade">
+   <input id="novo-preco" type="number" min="0" step="0.01" placeholder="R$" aria-label="Preço unitário">
+   <select id="novo-dono" aria-label="Quem compra"></select>
+   <button>Adicionar</button>
+  </form>
+ </section>
+ <p class="rod" id="rod">Preços estimados: troque pelo preço da prateleira. Tudo o que vocês marcam aqui fica salvo e aparece para todo mundo em poucos segundos.</p>
+ <p class="rod" id="rod-leitura" hidden>Lista para consulta: o que já tem ✓ já foi comprado. Atualizada em 20/12.</p>
+</main>
+
+<script>
+{
+const G=[
+ {id:'casa',nome:'Lua, Pedro e Miguel',n:3},
+ {id:'valeria-isadora',nome:'Valéria e Isadora',n:2},
+ {id:'fabiana-lin',nome:'Fabiana e Lin',n:2}
+];
+const brl=v=>'R$ '+(Math.round(v*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const $=i=>document.getElementById(i);
+const API='COLE_AQUI_O_LINK_DO_APPS_SCRIPT';
+const LEITURA=API.includes('COLE_AQUI');
+const SNAP=[{"dono": "casa", "feito": true, "nome": "Ave temperada Capone (3,42 kg)", "ordem": 1, "para": "Prato principal", "preco": 54.69, "qtd": 1, "id": "i01"}, {"dono": "casa", "feito": true, "nome": "Lombo temperado Aurora (1,24 kg)", "ordem": 1.5, "para": "Prato principal", "preco": 43.28, "qtd": 1, "id": "i25"}, {"dono": "casa", "feito": true, "nome": "Assadeira descartável de alumínio", "ordem": 2, "para": "Prato principal", "preco": 5.99, "qtd": 1, "id": "i02"}, {"dono": "casa", "feito": true, "nome": "Seleta de legumes em lata (com cenoura)", "ordem": 5, "para": "Arroz à grega", "preco": 4.39, "qtd": 2, "id": "i05"}, {"dono": "valeria-isadora", "feito": false, "nome": "Farinha de mandioca 500 g", "ordem": 7, "para": "Farofa", "preco": 6, "qtd": 1, "id": "i07"}, {"dono": "valeria-isadora", "feito": false, "nome": "Bacon 250 g", "ordem": 8, "para": "Farofa", "preco": 12, "qtd": 1, "id": "i08"}, {"dono": "valeria-isadora", "feito": false, "nome": "Cebola 1 kg", "ordem": 9, "para": "Farofa", "preco": 6, "qtd": 1, "id": "i09"}, {"dono": "valeria-isadora", "feito": false, "nome": "Manteiga 200 g", "ordem": 10, "para": "Farofa", "preco": 12, "qtd": 1, "id": "i10"}, {"dono": "valeria-isadora", "feito": false, "nome": "Alface ou mix de folhas", "ordem": 11, "para": "Salada", "preco": 4, "qtd": 2, "id": "i11"}, {"dono": "valeria-isadora", "feito": false, "nome": "Manga", "ordem": 12, "para": "Salada", "preco": 4, "qtd": 2, "id": "i12"}, {"dono": "valeria-isadora", "feito": false, "nome": "Castanha de caju 100 g", "ordem": 13, "para": "Salada", "preco": 12, "qtd": 1, "id": "i13"}, {"dono": "fabiana-lin", "feito": false, "nome": "Sobremesa sem ovo, sem glúten e sem lactose (vocês escolhem)", "ordem": 14, "para": "Ideias: mousse de chocolate com leite de coco, manjar de coco com calda de ameixa, salada de frutas com coco ralado. Conferir o rótulo de tudo.", "preco": 40, "qtd": 1, "id": "i23"}, {"dono": "fabiana-lin", "feito": false, "nome": "Pudim (pronto ou feito em casa)", "ordem": 20, "para": "Sobremesa tradicional", "preco": 35, "qtd": 1, "id": "i24"}, {"dono": "casa", "feito": true, "nome": "Uva Thompson (bandeja 500 g)", "ordem": 21, "para": "Frutas", "preco": 10.59, "qtd": 1, "id": "i21"}, {"dono": "casa", "feito": true, "nome": "Cereja (bandeja)", "ordem": 21.1, "para": "Frutas", "preco": 13.9, "qtd": 1, "id": "i27"}, {"dono": "casa", "feito": true, "nome": "Nectarina", "ordem": 21.3, "para": "Frutas", "preco": 4.46, "qtd": 1, "id": "i29"}];
+if(LEITURA){document.body.classList.add('leitura');$('rod').hidden=true;$('rod-leitura').hidden=false}
+let itens={},cfg={alessandra:'a confirmar'},carregou=false,pend=0;
+function aplicar(st){if(!st||!st.itens)return;itens={};st.itens.forEach(i=>itens[i.id]={...i});cfg={...cfg,...(st.config||{})};carregou=true;render()}
+function enviar(p){pend++;return fetch(API,{method:'POST',body:JSON.stringify(p)}).then(r=>r.json()).then(st=>{pend--;if(!pend)aplicar(st)}).catch(e=>{pend--;console.warn(e);$('sub').textContent='Não consegui salvar agora. Confira a internet e tente de novo.'})}
+function carregar(){if(LEITURA){aplicar({itens:SNAP,config:{}});return Promise.resolve()}if(pend||document.activeElement?.dataset?.k)return Promise.resolve();return fetch(API).then(r=>r.json()).then(st=>{if(!pend)aplicar(st)})}
+const filtro=()=>{const h=location.hash.slice(1);return G.some(g=>g.id===h)?h:'todos'};
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='text')e.textContent=v;else if(a in e&&a!=='list')e[a]=v;else e.setAttribute(a,v)}k.forEach(c=>c&&e.append(c));return e};
+const sub=it=>(+it.qtd||0)*(+it.preco||0);
+
+const dono=$('novo-dono');
+G.forEach(g=>dono.append(el('option',{value:g.id,text:g.nome})));
+
+function salvar(id,campos){if(itens[id])Object.assign(itens[id],campos);render();enviar({acao:'set',id,campos})}
+
+function render(){
+ const lista=Object.entries(itens).map(([id,v])=>({id,...v})).sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+ $('sub').textContent=`7 pessoas · ${lista.length} itens`+(LEITURA?' · lista para consulta':'');
+ const tot=lista.reduce((s,i)=>s+sub(i),0),ja=lista.filter(i=>i.feito).reduce((s,i)=>s+sub(i),0);
+ const feitos=lista.filter(i=>i.feito).length,p=lista.length?Math.round(feitos/lista.length*100):0;
+ $('pct').textContent=p+'%';$('barra').style.width=p+'%';
+ $('tot').textContent=brl(tot);$('ja').textContent=brl(ja);$('falta').textContent=brl(tot-ja);
+
+ const f=filtro();
+ dono.value=f==='todos'?(dono.value||'casa'):f;
+ $('vertodos').hidden=f==='todos';
+
+ const gw=$('grupos');gw.replaceChildren();
+ G.forEach(g=>{
+  const its=lista.filter(i=>i.dono===g.id),ok=its.filter(i=>i.feito).length,pp=its.length?Math.round(ok/its.length*100):0;
+  const card=el('div',{className:'g',role:'button',tabIndex:0});
+  card.setAttribute('aria-pressed',f===g.id);
+  const h=el('h2',{text:g.nome});
+  card.append(h,el('div',{className:'meta',text:`${ok} de ${its.length} itens · ${brl(its.reduce((s,i)=>s+sub(i),0))} · ${pp}%`}),el('div',{className:'mini'},el('i',{style:`width:${pp}%`})));
+  const ir=()=>{location.hash=f===g.id?'':g.id};
+  card.addEventListener('click',e=>{if(!e.target.closest('select,button'))ir()});
+  card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===card){e.preventDefault();ir()}});
+  gw.append(card);
+ });
+
+ const lw=$('lista'),foco=document.activeElement?.dataset?.k;
+ if(foco)return; // não redesenha enquanto alguém digita
+ lw.replaceChildren();
+ if(!lista.length){lw.append(el('p',{className:'vazio',text:carregou?'Nenhum item ainda. Adicione abaixo.':'Carregando…'}));return}
+ (f==='todos'?G:G.filter(g=>g.id===f)).forEach(g=>{
+  const its=lista.filter(i=>i.dono===g.id);if(!its.length&&f==='todos')return;
+  const sec=el('section',{className:'sec'});
+  const ok=its.filter(i=>i.feito).length;
+  sec.append(el('h2',{},document.createTextNode(g.nome),el('span',{text:`${ok}/${its.length} · ${brl(its.reduce((s,i)=>s+sub(i),0))}`})));
+  if(!its.length)sec.append(el('p',{className:'vazio',text:'Nada para comprar aqui ainda.'}));
+  its.forEach(i=>{
+   const row=el('div',{className:'it'+(i.feito?' ok':'')});
+   const cb=el('input',{type:'checkbox',checked:!!i.feito,'aria-label':'Comprado: '+i.nome});
+   cb.addEventListener('change',()=>salvar(i.id,{feito:cb.checked}));
+   const q=el('input',{className:'q',type:'number',min:'0',step:'1',value:i.qtd,'aria-label':'Quantidade'});q.dataset.k='q'+i.id;
+   q.addEventListener('change',()=>salvar(i.id,{qtd:+q.value||0}));
+   const pr=el('input',{type:'number',min:'0',step:'0.01',value:i.preco,'aria-label':'Preço unitário'});pr.dataset.k='p'+i.id;
+   pr.addEventListener('change',()=>salvar(i.id,{preco:+pr.value||0}));
+   const s=el('select',{'aria-label':'Quem compra'});G.forEach(x=>s.append(el('option',{value:x.id,text:x.nome})));s.value=i.dono;
+   s.addEventListener('change',()=>salvar(i.id,{dono:s.value}));
+   const d=el('button',{className:'del',text:'×','aria-label':'Remover '+i.nome,title:'Remover'});
+   d.addEventListener('click',()=>{if(d.dataset.c){delete itens[i.id];render();enviar({acao:'del',id:i.id})}else{d.dataset.c=1;d.textContent='remover?';setTimeout(()=>{d.dataset.c='';d.textContent='×'},3000)}});
+   row.append(cb,el('div',{},el('div',{className:'nm',text:i.nome}),el('div',{className:'pr',text:i.para||''})),el('div',{className:'sub',text:brl(sub(i))}),
+    el('div',{className:'ctl'},document.createTextNode('Qtd'),q,document.createTextNode('× R$'),pr,s,d));
+   sec.append(row);
+  });
+  lw.append(sec);
+ });
+}
+
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement?.dataset?.k)render()},0));
+addEventListener('hashchange',()=>{render();scrollTo({top:document.querySelector('.grupos').offsetTop-10,behavior:'smooth'})});
+$('vertodos').addEventListener('click',()=>{location.hash=''});
+
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const nome=$('novo-nome').value.trim();if(!nome)return;
+ const ordem=Math.max(0,...Object.values(itens).map(i=>i.ordem||0))+1;
+ const item={id:'n'+Date.now().toString(36),nome,para:'Extra',qtd:+$('novo-qtd').value||1,preco:+$('novo-preco').value||0,dono:dono.value,feito:false,ordem};itens[item.id]=item;enviar({acao:'add',item});
+ $('form').reset();$('novo-qtd').value=1;render();
+});
+
+render();
+const t=setTimeout(()=>{if(!carregou)$('sub').textContent='Não consegui carregar a lista. Confira a internet e recarregue a página.'},10000);
+carregar().then(()=>clearTimeout(t)).catch(e=>{clearTimeout(t);$('sub').textContent='Erro ao carregar a lista.';console.warn(e)});
+setInterval(()=>{if(!document.hidden)carregar().catch(()=>{})},6000);
+addEventListener('visibilitychange',()=>{if(!document.hidden)carregar().catch(()=>{})});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#form input,#form select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
