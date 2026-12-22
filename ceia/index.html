@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ceia de Natal — compras</title>
-<meta name="claude:search" content="Lista de compras compartilhada para uma ceia de Natal, dividida por grupos de convidados. Cada item pode ser marcado como comprado, ter o preço ajustado e mudar de responsável, e a página mostra o percentual das compras e o orçamento. Visual verde-pinheiro com vermelho, parecido com um checklist de festa.">
+<meta name="claude:search" content="Lista de compras compartilhada para uma ceia de Natal, dividida por grupos de convidados. Cada item pode ser marcado como comprado, mudar de responsável, e a página mostra o percentual das compras. Visual verde-pinheiro com vermelho, parecido com um checklist de festa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +30,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .pct small{display:block;font:600 14px Figtree,sans-serif;color:#cfe3d6;margin-top:4px}
 .bar{grid-column:1/-1;height:14px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .4s}
-.nums{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 26px;font-weight:600}
+.nums{display:none}
 .nums b{font-size:22px;display:block;font-weight:800}
 .nums span{color:#cfe3d6;font-size:14px}
 </style>
@@ -90,7 +90,8 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 <style>
 .add{margin:28px 0 40px;padding:16px;border-radius:14px;background:var(--pine2)}
 .add h2{font-size:20px;margin-bottom:10px}
-.add form{display:grid;grid-template-columns:minmax(0,2fr) 70px 100px minmax(0,1.4fr) auto;gap:8px}
+.add form{display:grid;grid-template-columns:minmax(0,2fr) 70px minmax(0,1.4fr) auto;gap:8px}
+#novo-preco{display:none}
 .add input,.add select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg)}
 .add button{min-height:44px;border:0;border-radius:8px;background:var(--pine);color:#fff;font-weight:700;padding:0 16px;cursor:pointer}
 @media(max-width:640px){.add form{grid-template-columns:1fr 1fr}.add #novo-nome,.add #novo-dono,.add button{grid-column:1/-1}}
@@ -106,7 +107,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
    <button>Adicionar</button>
   </form>
  </section>
- <p class="rod" id="rod">Preços estimados: troque pelo preço da prateleira. Tudo o que vocês marcam aqui fica salvo e aparece para todo mundo em poucos segundos.</p>
+ <p class="rod" id="rod">Tudo o que vocês marcam aqui fica salvo e aparece para todo mundo em poucos segundos.</p>
  <p class="rod" id="rod-leitura" hidden>Lista para consulta: o que já tem ✓ já foi comprado. Atualizada em 20/12.</p>
 </main>
 
@@ -115,7 +116,8 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 const G=[
  {id:'casa',nome:'Lua, Pedro e Miguel',n:3},
  {id:'valeria-isadora',nome:'Valéria e Isadora',n:2},
- {id:'fabiana-lin',nome:'Fabiana e Lin',n:2}
+ {id:'fabiana-lin',nome:'Fabiana e Lin',n:2},
+ {id:'alessandra',nome:'Alessandra',n:1}
 ];
 const brl=v=>'R$ '+(Math.round(v*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
 const $=i=>document.getElementById(i);
@@ -138,7 +140,7 @@ function salvar(id,campos){if(itens[id])Object.assign(itens[id],campos);render()
 
 function render(){
  const lista=Object.entries(itens).map(([id,v])=>({id,...v})).sort((a,b)=>(a.ordem||0)-(b.ordem||0));
- $('sub').textContent=`7 pessoas · ${lista.length} itens`+(LEITURA?' · lista para consulta':'');
+ $('sub').textContent=`8 pessoas · ${lista.length} itens`+(LEITURA?' · lista para consulta':'');
  const tot=lista.reduce((s,i)=>s+sub(i),0),ja=lista.filter(i=>i.feito).reduce((s,i)=>s+sub(i),0);
  const feitos=lista.filter(i=>i.feito).length,p=lista.length?Math.round(feitos/lista.length*100):0;
  $('pct').textContent=p+'%';$('barra').style.width=p+'%';
@@ -154,7 +156,7 @@ function render(){
   const card=el('div',{className:'g',role:'button',tabIndex:0});
   card.setAttribute('aria-pressed',f===g.id);
   const h=el('h2',{text:g.nome});
-  card.append(h,el('div',{className:'meta',text:`${ok} de ${its.length} itens · ${brl(its.reduce((s,i)=>s+sub(i),0))} · ${pp}%`}),el('div',{className:'mini'},el('i',{style:`width:${pp}%`})));
+  card.append(h,el('div',{className:'meta',text:`${ok} de ${its.length} itens · ${pp}%`}),el('div',{className:'mini'},el('i',{style:`width:${pp}%`})));
   const ir=()=>{location.hash=f===g.id?'':g.id};
   card.addEventListener('click',e=>{if(!e.target.closest('select,button'))ir()});
   card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===card){e.preventDefault();ir()}});
@@ -169,7 +171,7 @@ function render(){
   const its=lista.filter(i=>i.dono===g.id);if(!its.length&&f==='todos')return;
   const sec=el('section',{className:'sec'});
   const ok=its.filter(i=>i.feito).length;
-  sec.append(el('h2',{},document.createTextNode(g.nome),el('span',{text:`${ok}/${its.length} · ${brl(its.reduce((s,i)=>s+sub(i),0))}`})));
+  sec.append(el('h2',{},document.createTextNode(g.nome),el('span',{text:`${ok}/${its.length}`})));
   if(!its.length)sec.append(el('p',{className:'vazio',text:'Nada para comprar aqui ainda.'}));
   its.forEach(i=>{
    const row=el('div',{className:'it'+(i.feito?' ok':'')});
@@ -183,8 +185,8 @@ function render(){
    s.addEventListener('change',()=>salvar(i.id,{dono:s.value}));
    const d=el('button',{className:'del',text:'×','aria-label':'Remover '+i.nome,title:'Remover'});
    d.addEventListener('click',()=>{if(d.dataset.c){delete itens[i.id];render();enviar({acao:'del',id:i.id})}else{d.dataset.c=1;d.textContent='remover?';setTimeout(()=>{d.dataset.c='';d.textContent='×'},3000)}});
-   row.append(cb,el('div',{},el('div',{className:'nm',text:i.nome}),el('div',{className:'pr',text:i.para||''})),el('div',{className:'sub',text:brl(sub(i))}),
-    el('div',{className:'ctl'},document.createTextNode('Qtd'),q,document.createTextNode('× R$'),pr,s,d));
+   row.append(cb,el('div',{},el('div',{className:'nm',text:i.nome}),el('div',{className:'pr',text:i.para||''})),el('div',{className:'sub'}),
+    el('div',{className:'ctl'},document.createTextNode('Qtd'),q,s,d));
    sec.append(row);
   });
   lw.append(sec);
